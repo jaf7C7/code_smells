@@ -1,0 +1,11 @@
+--- a/menu.js
++++ b/menu.js
+@@ -5,7 +5,7 @@
+   if (symbol === undefined) {
+     throw new Error(`Unsupported currency: ${currency}`);
+   }
+-  return `${symbol}${(pence / 100).toFixed(2)}`;
++  return `${symbol}${(pence / 100).toFixed(1)}`;
+ }
+ 
+ function renderPrice(dish, currency) {

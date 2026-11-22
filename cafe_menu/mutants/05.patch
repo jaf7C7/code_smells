@@ -1,0 +1,11 @@
+--- a/menu.js
++++ b/menu.js
+@@ -2,7 +2,7 @@
+ 
+ function formatPrice(pence, currency) {
+   const symbol = SYMBOLS[currency];
+-  if (symbol === undefined) {
++  if (symbol === null) {
+     throw new Error(`Unsupported currency: ${currency}`);
+   }
+   return `${symbol}${(pence / 100).toFixed(2)}`;

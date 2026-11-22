@@ -1,0 +1,11 @@
+--- a/menu.js
++++ b/menu.js
+@@ -10,7 +10,7 @@
+ 
+ function renderPrice(dish, currency) {
+   if (dish.sizes) {
+-    return dish.sizes.map((size) => `${size.label} ${formatPrice(size.pricePence, currency)}`).join(' / ');
++    return dish.sizes.map((size) => `${size.label} ${formatPrice(size.pricePence, currency)}`).join(', ');
+   }
+   return formatPrice(dish.pricePence, currency);
+ }

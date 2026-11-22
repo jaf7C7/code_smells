@@ -1,0 +1,11 @@
+--- a/menu.js
++++ b/menu.js
+@@ -16,7 +16,7 @@
+ }
+ 
+ function renderDish(dish, currency) {
+-  const name = dish.vegetarian ? `${dish.name} (v)` : dish.name;
++  const name = dish.name;
+   return `${name} ... ${renderPrice(dish, currency)}`;
+ }
+ 

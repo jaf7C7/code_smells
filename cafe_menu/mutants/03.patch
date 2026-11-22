@@ -1,0 +1,11 @@
+--- a/menu.js
++++ b/menu.js
+@@ -27,7 +27,7 @@
+ 
+ function renderMenu(menu, currency) {
+   const courses = menu.courses
+-    .filter((course) => course.dishes.length > 0)
++    .filter((course) => course.dishes.length >= 0)
+     .map((course) => renderCourse(course, currency));
+   return [menu.cafe, ...courses].join('\n\n');
+ }

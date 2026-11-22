@@ -1,0 +1,11 @@
+--- a/loyalty.py
++++ b/loyalty.py
+@@ -41,7 +41,7 @@
+         points = points_for(purchase)
+         if points is None:
+             points = 0
+-        totals[purchase.member_id] = totals.get(purchase.member_id, 0) + points
++        totals[purchase.member_id] = points
+     return totals
+ 
+ 

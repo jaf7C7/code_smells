@@ -1,0 +1,11 @@
+--- a/menu.js
++++ b/menu.js
+@@ -22,7 +22,7 @@
+ 
+ function renderCourse(course, currency) {
+   const dishes = course.dishes.map((dish) => renderDish(dish, currency));
+-  return [course.title.toUpperCase(), ...dishes].join('\n');
++  return [course.title, ...dishes].join('\n');
+ }
+ 
+ function renderMenu(menu, currency) {

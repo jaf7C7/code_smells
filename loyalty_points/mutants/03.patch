@@ -1,0 +1,11 @@
+--- a/loyalty.py
++++ b/loyalty.py
+@@ -28,7 +28,7 @@
+         raise TypeError(f"expected a Purchase, got {type(purchase).__name__}")
+     if purchase.amount_pence is None or purchase.amount_pence <= 0:
+         return 0
+-    return purchase.amount_pence // 100 * POINTS_PER_POUND
++    return purchase.amount_pence / 100 * POINTS_PER_POUND
+ 
+ 
+ def balances(purchases):

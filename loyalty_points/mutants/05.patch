@@ -1,0 +1,10 @@
+--- a/loyalty.py
++++ b/loyalty.py
+@@ -50,6 +50,6 @@
+         return "bronze"
+     points = max(int(points), 0)
+     for name, threshold in TIERS:
+-        if points >= threshold:
++        if points > threshold:
+             return name
+     return "bronze"

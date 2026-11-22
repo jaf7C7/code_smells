@@ -1,0 +1,11 @@
+--- a/loyalty.py
++++ b/loyalty.py
+@@ -16,7 +16,7 @@
+     if not member_id:
+         raise ValueError("purchase has no member id")
+     amount_pence = int(Decimal(row["amount"]) * 100)
+-    if amount_pence <= 0:
++    if amount_pence < 0:
+         raise ValueError(f"purchase amount must be positive: {row['amount']}")
+     return Purchase(member_id, amount_pence)
+ 

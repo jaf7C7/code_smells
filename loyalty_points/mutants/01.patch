@@ -1,0 +1,11 @@
+--- a/loyalty.py
++++ b/loyalty.py
+@@ -12,7 +12,7 @@
+ 
+ 
+ def parse_purchase(row):
+-    member_id = row["member"].strip()
++    member_id = row["member"]
+     if not member_id:
+         raise ValueError("purchase has no member id")
+     amount_pence = int(Decimal(row["amount"]) * 100)
