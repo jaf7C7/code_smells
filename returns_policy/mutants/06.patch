@@ -1,0 +1,11 @@
+--- a/returns.js
++++ b/returns.js
+@@ -14,7 +14,7 @@
+           if (item.category === 'electronics') {
+             return { refund: true, restockingFeePercent: OPENED_ELECTRONICS_FEE_PERCENT };
+           } else {
+-            return { refund: false, reason: 'opened' };
++            return { refund: true, restockingFeePercent: 0 };
+           }
+         } else {
+           return { refund: true, restockingFeePercent: 0 };

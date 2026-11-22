@@ -1,0 +1,11 @@
+--- a/hire.js
++++ b/hire.js
+@@ -8,7 +8,7 @@
+ }
+ 
+ function charge(hire) {
+-  return Math.min(hoursOut(hire) * PENCE_PER_HOUR, DAY_CAP_PENCE);
++  return Math.max(hoursOut(hire) * PENCE_PER_HOUR, DAY_CAP_PENCE);
+ }
+ 
+ function isOverdue(hire) {

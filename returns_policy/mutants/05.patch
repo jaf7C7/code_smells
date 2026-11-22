@@ -1,0 +1,11 @@
+--- a/returns.js
++++ b/returns.js
+@@ -10,7 +10,7 @@
+   if (order.status === 'delivered') {
+     if (item.category !== 'perishable') {
+       if (daysBetween(order.deliveredOn, today) <= RETURN_WINDOW_DAYS) {
+-        if (item.opened) {
++        if (item.opened === 'yes') {
+           if (item.category === 'electronics') {
+             return { refund: true, restockingFeePercent: OPENED_ELECTRONICS_FEE_PERCENT };
+           } else {

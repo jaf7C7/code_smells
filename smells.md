@@ -15,8 +15,11 @@ so reading this won't spoil an exercise.
 | Fowler | Martin Fowler, *Refactoring*, 2nd ed. (2018) |
 | Martin | Robert C. Martin, *Clean Code* (2008), ch. 17 "Smells and Heuristics" |
 | Wake | William C. Wake, *Refactoring Workbook* (2004) |
+| Feathers | Michael Feathers, *Working Effectively with Legacy Code* (2004) |
+| Page-Jones | Meilir Page-Jones, *The Practical Guide to Structured Systems Design*, 2nd ed. (1988) |
 | Meszaros | Gerard Meszaros, *xUnit Test Patterns* (2007) |
 | van Deursen | van Deursen, Moonen, van den Bergh & Kok, "Refactoring Test Code" (2001) |
+| Carr | James Carr, "TDD Anti-Patterns" (blog post, 2006) |
 
 Refactoring names in **Fixes** lines come from Fowler's catalogue (2nd ed.) unless
 marked otherwise.
@@ -59,9 +62,15 @@ marked otherwise.
 | Smell | In one line | Source |
 |---|---|---|
 | [Dead Code](#dead-code) | Code that never runs | Wake; Martin G9 |
+| [Deeply Nested Conditionals](#deeply-nested-conditionals) | `if` inside `if` inside `if`: each rule far from its outcome | folklore |
+| [Defensive Noise](#defensive-noise) | Checks for things that can't happen | folklore |
 | [Flag Arguments](#flag-arguments) | A boolean that picks which of two functions to run | Martin F3 |
+| [Hidden Dependency](#hidden-dependency) | A function reaches for the clock, env, network or a global instead of being given it | Feathers |
 | [Hidden Temporal Coupling](#hidden-temporal-coupling) | Calls must happen in an order nothing enforces | Martin G31 |
+| [Magic Numbers](#magic-numbers) | A bare literal standing in for a named rule | Martin G25 |
+| [Side-Effecting Query](#side-effecting-query) | A function that looks like a question but changes state | Martin N7 |
 | [Swallowed Exceptions](#swallowed-exceptions) | An error caught and silently dropped | folklore |
+| [Tramp Data](#tramp-data) | A value passed through layers that only forward it | Page-Jones |
 
 ### Test smells
 
@@ -76,6 +85,8 @@ marked otherwise.
 | [Erratic Test](#erratic-test) | Sometimes passes, sometimes fails, with no code change | Meszaros |
 | [Slow Tests](#slow-tests) | Slow enough that people stop running them | Meszaros |
 | [Test Logic in Production](#test-logic-in-production) | Production code that only exists for the tests | Meszaros; van Deursen |
+| [Test Code Duplication](#test-code-duplication) | The same setup or steps copied from test to test | Meszaros |
+| [The Liar](#the-liar) | A test that runs the code but can't fail | Carr |
 
 ### Easily-confused pairs
 
@@ -92,6 +103,14 @@ marked otherwise.
 | Fragile Test vs Erratic Test | Fails after a harmless code change, vs fails with no change at all |
 | Eager Test vs Assertion Roulette | Eager is the cause (too many behaviours), roulette is the symptom (unclear failures) |
 | Obscure Test vs Mystery Guest | Mystery Guest is one specific *cause* of an Obscure Test |
+| Defensive Noise vs Swallowed Exceptions vs Dead Code | Guards against what can't happen, vs hides what really did, vs code that never runs at all |
+| Tramp Data vs Long Parameter List vs Middle Man | One argument forwarded through layers, vs too many arguments on one function, vs a class whose *methods* only forward |
+| Side-Effecting Query vs Mysterious Name | A clear name for a function that does two jobs, vs a name that says nothing. Renaming fixes the second, not the first |
+| Magic Numbers vs Mysterious Name | No name at all, vs a bad one. A magic number can't even be searched for |
+| Hidden Dependency vs Erratic Test | The cause in production code (reaching for the clock), vs a common symptom in tests (flaky time-based tests) |
+| Deeply Nested Conditionals vs Long Function | One job with the wrong shape (flatten it), vs several jobs (extract them) |
+| The Liar vs Conditional Test Logic | An assertion that always runs but can't fail, vs one that may not run at all |
+| Test Code Duplication vs Duplicated Code | The same smell in tests, where it's made worse by "it's only a test" |
 
 ---
 
@@ -114,7 +133,7 @@ doing more than one job.
 **Not a smell when** the name is conventional in a tiny scope: `i` in a short
 loop, `x`/`y` for coordinates, `e` in a `catch`.
 
-**Confused with** [Comments](#comments). A comment explaining a name is a rename waiting to happen.
+**Confused with** [Comments](#comments). A comment explaining a name is a rename waiting to happen. A name that lies about side effects is a [Side-Effecting Query](#side-effecting-query); a missing name is a [Magic Number](#magic-numbers).
 
 ```python
 # Before
@@ -149,7 +168,7 @@ differences might be deliberate or might be bugs.
 alike but change for different reasons. Merging them would couple unrelated
 concepts. The rule of three helps here: wait for the third copy if you're unsure.
 
-**Confused with** [Alternative Classes with Different Interfaces](#alternative-classes-with-different-interfaces). That is duplication hidden behind different names.
+**Confused with** [Alternative Classes with Different Interfaces](#alternative-classes-with-different-interfaces). That is duplication hidden behind different names. In tests, see [Test Code Duplication](#test-code-duplication).
 
 ```js
 // Before
@@ -197,7 +216,7 @@ block, extract it into a function named after the comment's intent.
 a declarative table or a flat sequence where every line is already a
 well-named call.
 
-**Confused with** [Large Class](#large-class), which is the same problem one level up, and [Loops](#loops).
+**Confused with** [Large Class](#large-class), which is the same problem one level up, [Loops](#loops) and [Deeply Nested Conditionals](#deeply-nested-conditionals).
 
 ```python
 # Before
@@ -249,7 +268,7 @@ keeps changing.
 **Not a smell when** you're passing values instead of an object *on purpose*,
 so the callee doesn't depend on that object's class.
 
-**Confused with** [Data Clumps](#data-clumps). The parameters that always travel together are usually the real fix.
+**Confused with** [Data Clumps](#data-clumps). The parameters that always travel together are usually the real fix. See also [Tramp Data](#tramp-data).
 
 ```js
 // Before
@@ -813,7 +832,7 @@ feature on the delegate needs a new forwarding method here too.
 anti-corruption layer. Each of those adds simplification, control, translation
 or a boundary.
 
-**Confused with** [Message Chains](#message-chains), the other end of the same dial, and [Lazy Element](#lazy-element).
+**Confused with** [Message Chains](#message-chains), the other end of the same dial, [Lazy Element](#lazy-element) and [Tramp Data](#tramp-data).
 
 ```js
 // Before
@@ -1119,7 +1138,7 @@ it and search past it, and it misleads people about what the system does.
 **Not a smell when** it's public API used by consumers you can't see, or it's
 reached through reflection or dynamic dispatch. Check before you delete.
 
-**Confused with** [Speculative Generality](#speculative-generality) (written for later, still "live" in the type system) and [Lazy Element](#lazy-element) (used, but pointless).
+**Confused with** [Speculative Generality](#speculative-generality) (written for later, still "live" in the type system), [Lazy Element](#lazy-element) (used, but pointless) and [Defensive Noise](#defensive-noise) (a guard that runs on every call but can never be true).
 
 ```js
 // Before
@@ -1142,6 +1161,105 @@ function brewSeconds(tea) {
 ```
 
 **Fixes** Remove Dead Code. Version control remembers it if you ever need it back.
+
+---
+
+## Deeply Nested Conditionals
+
+*Folklore* ("arrow code", after the shape the indentation makes). Fowler covers the fix as Replace Nested Conditional with Guard Clauses.
+
+Conditionals nested several levels deep, usually with the "happy path" in the
+middle and each failure in a distant `else`. To understand the innermost line
+you have to hold every enclosing condition in your head, and to see which
+outcome goes with which check you have to match braces.
+
+**Spot it**
+- Three or more levels of `if` inside `if`
+- A run of `} else {` lines at the bottom, each returning a different result
+- Adding a rule means deciding which level it goes in and re-indenting everything below
+
+**Not a smell when** the nesting mirrors a genuinely nested structure, such as
+a loop over rows containing a loop over cells, and each level is short.
+
+**Confused with** [Long Function](#long-function). The function can be short
+and do one thing; it's the shape that's wrong, so flattening helps more than
+extracting.
+
+```js
+// Before
+function canEdit(user, doc) {
+  if (user) {
+    if (user.active) {
+      if (doc.ownerId === user.id) {
+        return true;
+      } else {
+        return user.role === "admin";
+      }
+    } else {
+      return false;
+    }
+  } else {
+    return false;
+  }
+}
+```
+```js
+// After
+function canEdit(user, doc) {
+  if (!user || !user.active) return false;
+  if (doc.ownerId === user.id) return true;
+  return user.role === "admin";
+}
+```
+
+**Fixes** Replace Nested Conditional with Guard Clauses · Consolidate Conditional Expression · Decompose Conditional · Extract Function (for the body that's left)
+
+---
+
+## Defensive Noise
+
+*Folklore* (defensive programming gone too far; see also Martin's "Don't Pass Null", *Clean Code* ch. 7)
+
+Checks for things that can't happen: `None` checks on values that are never
+`None`, type checks on values whose type is already guaranteed, validation
+repeated at every layer after the boundary has already done it. It's common
+in AI-generated code. The checks look careful, but they hide real bugs
+(an impossible value is quietly replaced by a default instead of failing
+loudly) and blur the contract (a reader can't tell which checks matter).
+
+**Spot it**
+- The same validation in the parser *and* in every function downstream of it
+- `if x is None: return 0` (or `[]`, or `""`) on a value nothing can make `None`
+- Tests that never exercise the guard branches: there's no input that reaches them
+
+**Not a smell when** the check is at a real boundary: user input, files,
+network responses, a public API called by code you don't control. Validate
+there, once.
+
+**Confused with** [Swallowed Exceptions](#swallowed-exceptions) (hiding errors that really happen) and [Dead Code](#dead-code) (code that never runs; these checks run on every call, they just never succeed).
+
+```python
+# Before
+def parse_signup(form):
+    email = form["email"].strip()
+    if "@" not in email:
+        raise ValueError(f"not an email address: {email}")
+    return Signup(email)
+
+def send_welcome(signup):
+    if signup is None:
+        return
+    if not signup.email or "@" not in signup.email:
+        return                    # already validated by parse_signup
+    mailer.send(signup.email, WELCOME)
+```
+```python
+# After: validate at the boundary, trust the type after that
+def send_welcome(signup):
+    mailer.send(signup.email, WELCOME)
+```
+
+**Fixes** Remove the redundant guards · Validate once at the boundary (parse, don't validate) · Introduce Assertion, when a check documents a real invariant · Move validation into the type's constructor
 
 ---
 
@@ -1188,6 +1306,48 @@ sortable_name(p)
 
 ---
 
+## Hidden Dependency
+
+*Feathers* ("The Case of the Hidden Dependency"; also called a hard-wired or ambient dependency)
+
+A function quietly fetches something it depends on, such as the current
+time, a random number, an environment variable, a network client or a
+singleton, instead of being given it. Its signature lies: it looks like a
+function of its arguments, but its result also depends on an input nobody
+can see or control.
+
+**Spot it**
+- `Date.now()`, `datetime.now()`, `random`, `os.environ`, `new HttpClient()` deep inside business logic
+- Tests that have to patch globals, fake timers or set env vars to test a small function
+- You can't ask "what would this return at 5pm / with this config?" without changing the world first
+
+**Not a smell when** it's at the edge of the program, like `main()`, a
+request handler or a composition root, whose job is to gather those inputs
+and pass them in.
+
+**Confused with** [Erratic Test](#erratic-test) (a common symptom), [Global Data](#global-data) (state you share and mutate, rather than the outside world) and [Test Logic in Production](#test-logic-in-production) (the fix here is the opposite: a real seam in the production signature).
+
+```python
+# Before
+def forecast(city):
+    key = os.environ["WEATHER_API_KEY"]
+    return requests.get(f"{WEATHER_URL}/{city}", params={"key": key}).json()
+```
+```python
+# After: the caller (or the composition root) supplies what it needs
+class WeatherClient:
+    def __init__(self, http, api_key):
+        self.http = http
+        self.api_key = api_key
+
+    def forecast(self, city):
+        return self.http.get(f"{WEATHER_URL}/{city}", params={"key": self.api_key}).json()
+```
+
+**Fixes** Parameterize Function (pass the value, e.g. `now`) · Parameterize Constructor (Feathers; inject a clock, client or config) · Move the lookup to the edge of the program
+
+---
+
 ## Hidden Temporal Coupling
 
 *Martin G31*
@@ -1229,6 +1389,93 @@ class Compiler:
 
 ---
 
+## Magic Numbers
+
+*Martin G25* ("Replace Magic Numbers with Named Constants"). Fowler covers the fix as Replace Magic Literal.
+
+A literal number (or string) in the code standing in for a rule with a name:
+a limit, a price, a timeout, an allowance. The reader has to guess what it
+means and what unit it's in. When the rule changes, you have to find every
+copy, and grep also finds every unrelated number that happens to have the
+same value.
+
+**Spot it**
+- Unexplained numbers in conditions and arithmetic: `> 5`, `* 0.2`, `900`
+- The same literal in several places, meaning the same thing (or, worse, different things)
+- A comment next to the number explaining what it is
+
+**Not a smell when** the number is self-evident in context: `0`, `1`, `* 2`
+for doubling, `/ 100` for a percentage, `60` seconds in a minute. Unit facts
+can be named too, but they won't change.
+
+**Confused with** [Mysterious Name](#mysterious-name) (a bad name, vs no name at all) and [Primitive Obsession](#primitive-obsession) (often the next step, once the named numbers clump into a type).
+
+```python
+# Before
+def record_failed_login(account, now):
+    account.failures += 1
+    if account.failures >= 5:
+        account.locked_until = now + timedelta(seconds=900)
+```
+```python
+# After
+MAX_FAILED_LOGINS = 5
+LOCKOUT = timedelta(minutes=15)
+
+def record_failed_login(account, now):
+    account.failures += 1
+    if account.failures >= MAX_FAILED_LOGINS:
+        account.locked_until = now + LOCKOUT
+```
+
+**Fixes** Replace Magic Literal · Introduce Parameter Object (when a group of constants varies together, e.g. per plan or per region)
+
+---
+
+## Side-Effecting Query
+
+*Martin N7* ("Names Should Describe Side-Effects"). It breaks Bertrand Meyer's Command-Query Separation. Fowler covers the fix as Separate Query from Modifier.
+
+A function that reads like a question (`is_…`, `has_…`, `get_…`, `count_…`)
+but also changes state. A query should be safe to call any number of times;
+this one gives a different answer the second time, and whoever calls it just
+to look changes the system without knowing it.
+
+**Spot it**
+- A getter or predicate that writes, caches by mutating, consumes, or marks something
+- Calling it twice in a row gives two different results
+- Callers avoid calling it "just to check", or a debug log line changes the behaviour
+
+**Not a smell when** the side effect is invisible to callers: memoising a
+pure result, or logging that doesn't affect behaviour. Fowler's line is
+"observable side effects".
+
+**Confused with** [Mysterious Name](#mysterious-name). A rename stops the lie but still leaves callers no way to just ask. See also [Hidden Temporal Coupling](#hidden-temporal-coupling), which a side-effecting query often turns into.
+
+```python
+# Before
+class Inbox:
+    def has_unread(self):
+        unread = [m for m in self.messages if not m.read]
+        for m in unread:
+            m.read = True          # the badge check marks everything read
+        return bool(unread)
+```
+```python
+# After
+class Inbox:
+    def has_unread(self):
+        return any(not m.read for m in self.messages)
+
+    def mark_all_read(self):
+        for m in self.messages:
+            m.read = True
+```
+
+**Fixes** Separate Query from Modifier · Change Function Declaration (if the operation really is one command, name it as one)
+
+---
+
 ## Swallowed Exceptions
 
 *Folklore*
@@ -1246,7 +1493,7 @@ in a corrupt state, and whoever debugs it later has nothing to go on.
 meaningfully: a narrow type, a deliberate recovery, a stated reason. Example:
 `FileNotFoundError` → use default settings.
 
-**Confused with** [Conditional Test Logic](#conditional-test-logic). A `try/catch` in a test swallows failures the same way.
+**Confused with** [Conditional Test Logic](#conditional-test-logic). A `try/catch` in a test swallows failures the same way. See also [Defensive Noise](#defensive-noise).
 
 ```js
 // Before
@@ -1269,6 +1516,52 @@ async function deleteAvatar(userId) {
 ```
 
 **Fixes** Let it propagate (often you can just delete the `try`) · Catch the narrowest type · Wrap in a domain exception that keeps the `cause` · Handle with a real recovery
+
+---
+
+## Tramp Data
+
+*Page-Jones* (structured design; called "prop drilling" in React). Not in Fowler's catalogue.
+
+A value passed down through several layers of functions or components that
+don't use it, only so that it reaches the one at the bottom that does. Every
+layer on the way is coupled to a concern it doesn't have. When the bottom
+needs a second value, every signature and call site on the way down has to
+change.
+
+**Spot it**
+- A parameter whose only use in a function is to be passed to the next call
+- The same argument threaded through three or more levels
+- Adding one input to a leaf function means editing every caller above it
+
+**Not a smell when** it's one value passed one level. That's just a function
+call. Explicit parameters are usually better than hidden ones (see
+[Hidden Dependency](#hidden-dependency)); the smell is the *forwarding*.
+
+**Confused with** [Long Parameter List](#long-parameter-list) (too many
+parameters on one function; tramp data can be a single one) and
+[Middle Man](#middle-man) (whole methods that only forward; here each layer
+does real work and only one argument is passed through).
+
+```js
+// Before: only Button uses theme
+function Page({ user, theme }) { return Sidebar({ user, theme }); }
+function Sidebar({ user, theme }) { return Menu({ items: user.links, theme }); }
+function Menu({ items, theme }) { return items.map((i) => Button({ label: i.label, theme })); }
+function Button({ label, theme }) { return `<button class="${theme.button}">${label}</button>`; }
+```
+```js
+// After: build the themed pieces once, at the top
+function makeUi(theme) {
+  const button = (label) => `<button class="${theme.button}">${label}</button>`;
+  const menu = (items) => items.map((i) => button(i.label));
+  const sidebar = (user) => menu(user.links);
+  return { page: (user) => sidebar(user) };
+}
+```
+(In React the usual fix is Context or composition; in backends, dependency injection.)
+
+**Fixes** Combine Functions into Class (or a closure) · Pass what the bottom needs, built once at the top · Context / dependency injection
 
 ---
 
@@ -1455,7 +1748,7 @@ becomes logic that needs testing.
 **Not a smell when** the logic is inside a test *utility* that is itself
 tested, or you're using the framework's parameterisation feature.
 
-**Confused with** [Swallowed Exceptions](#swallowed-exceptions) and [Obscure Test](#obscure-test).
+**Confused with** [Swallowed Exceptions](#swallowed-exceptions), [Obscure Test](#obscure-test) and [The Liar](#the-liar).
 
 ```python
 # Before
@@ -1538,7 +1831,7 @@ non-determinism (clock, randomness, threads, network).
 **Not a smell when** never. Flakiness always costs trust. Quarantine is a
 stopgap, not a fix.
 
-**Confused with** [Fragile Test](#fragile-test). [Global Data](#global-data) and [Mystery Guest](#mystery-guest) are common causes.
+**Confused with** [Fragile Test](#fragile-test). [Global Data](#global-data), [Mystery Guest](#mystery-guest) and [Hidden Dependency](#hidden-dependency) are common causes.
 
 ```python
 # Before
@@ -1647,3 +1940,99 @@ translator = Translator(http=FakeHttp({"text": "bonjour"}))
 ```
 
 **Fixes** Dependency Injection · Test Double (stub/fake) supplied by the test · Test-Specific Subclass (Meszaros) · Delete test-only branches and hooks
+
+---
+
+## Test Code Duplication
+
+*Meszaros*
+
+The same setup, steps or assertions copied from test to test. Each test may
+be fine on its own, but every copy is another edit when the code under test
+changes. A new constructor argument breaks every test that builds the object
+by hand, which is Shotgun Surgery in the test suite. The copies also hide
+what makes each test *different*.
+
+**Spot it**
+- The same object construction at the top of every test
+- Blocks of identical steps ("fill the list", "log in") pasted into several tests
+- Tests that differ only in one input value
+
+**Not a smell when** the repetition is short and *is* the point of each test.
+A little duplication that keeps every test readable on its own is better than
+a clever helper you have to look up.
+
+**Confused with** [Duplicated Code](#duplicated-code) (the same smell in production code) and [Obscure Test](#obscure-test), which is what you get if the cure hides the values the assertion depends on.
+
+```js
+// Before
+test("adds an item", () => {
+  const list = new TodoList({ name: "Home", limit: 3 });
+  list.add("milk");
+  expect(list.items).toEqual(["milk"]);
+});
+test("refuses items past the limit", () => {
+  const list = new TodoList({ name: "Home", limit: 3 });
+  list.add("milk"); list.add("eggs"); list.add("bread");
+  expect(() => list.add("jam")).toThrow("Home is full");
+});
+```
+```js
+// After
+const aList = () => new TodoList({ name: "Home", limit: 3 });
+const fullList = () => {
+  const list = aList();
+  ["milk", "eggs", "bread"].forEach((item) => list.add(item));
+  return list;
+};
+
+test("adds an item", () => {
+  const list = aList();
+  list.add("milk");
+  expect(list.items).toEqual(["milk"]);
+});
+test("refuses items past the limit", () => {
+  expect(() => fullList().add("jam")).toThrow("Home is full");
+});
+```
+
+**Fixes** Creation Method (Meszaros) · Fresh Fixture in `beforeEach` / a pytest fixture · Parameterized Test · Custom Assertion · Test Utility Method
+
+---
+
+## The Liar
+
+*Carr* (also called an Assertion-Free Test; a "weak assertion" when there is one but it can't fail)
+
+A test that runs the code and passes, but doesn't check the behaviour its name
+claims. Either it has no assertion at all, or the assertion is so weak that
+any plausible result passes (`is not None`, `> 0`, `toBeDefined()`). It's
+worse than a missing test: a gap in coverage is visible, but a liar looks
+like coverage, in the report and in review.
+
+**Spot it**
+- A test with no `assert` / `expect`, which only fails if the code crashes
+- Assertions on existence, type or sign rather than on the value
+- Mutation testing: bugs in the code under test survive the test
+
+**Not a smell when** "doesn't raise" *is* the behaviour, and the test says so
+(`test_accepts_an_empty_file`). Even then, a final state check is usually
+possible.
+
+**Confused with** [Conditional Test Logic](#conditional-test-logic) (an assertion that may not run, vs one that always runs but can't fail) and [Assertion Roulette](#assertion-roulette) (too many assertions, vs effectively none).
+
+```js
+// Before
+test("formats a date for the UK", () => {
+  const text = formatDate(new Date(Date.UTC(2026, 2, 7)), "en-GB");
+  expect(text).toBeDefined();     // passes for "03/07/2026", "", "NaN"...
+});
+```
+```js
+// After
+test("formats a date for the UK", () => {
+  expect(formatDate(new Date(Date.UTC(2026, 2, 7)), "en-GB")).toBe("07/03/2026");
+});
+```
+
+**Fixes** Assert the exact expected value (Meszaros: Derived Value, Expected Object) · Run a mutation tester to find the liars · Delete the test if no one can say what it should check

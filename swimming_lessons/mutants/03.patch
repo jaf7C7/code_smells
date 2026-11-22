@@ -1,0 +1,11 @@
+--- a/lessons.js
++++ b/lessons.js
+@@ -11,7 +11,7 @@
+     if (child.age < this.minAge || child.age > this.maxAge) {
+       throw new Error(`${child.name} is not in the age range for ${this.level}`);
+     }
+-    if (this.children.some((enrolled) => enrolled.name === child.name)) {
++    if (this.children.some(() => false)) {
+       throw new Error(`${child.name} is already enrolled in ${this.level}`);
+     }
+     if (this.children.length >= this.capacity) {

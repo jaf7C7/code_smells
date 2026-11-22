@@ -1,0 +1,11 @@
+--- a/bill.py
++++ b/bill.py
+@@ -22,7 +22,7 @@
+ 
+ def allowance_left(usage):
+     return {
+-        "minutes": max(300 - call_minutes(usage), 0),
++        "minutes": 300 - call_minutes(usage),
+         "texts": max(100 - usage.texts, 0),
+         "data_mb": max(5120 - usage.data_mb, 0),
+     }

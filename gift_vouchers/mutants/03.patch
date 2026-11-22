@@ -1,0 +1,10 @@
+--- a/vouchers.py
++++ b/vouchers.py
+@@ -18,7 +18,6 @@
+         voucher = self._vouchers.get(code)
+         if voucher is None or code in self._redeemed or today > voucher.expires:
+             return False
+-        self._redeemed.add(code)
+         return True
+ 
+     def value_of(self, code):

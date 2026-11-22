@@ -1,0 +1,11 @@
+--- a/returns.js
++++ b/returns.js
+@@ -7,7 +7,7 @@
+ }
+ 
+ function refundDecision(order, item, today) {
+-  if (order.status === 'delivered') {
++  if (order.status !== 'cancelled') {
+     if (item.category !== 'perishable') {
+       if (daysBetween(order.deliveredOn, today) <= RETURN_WINDOW_DAYS) {
+         if (item.opened) {

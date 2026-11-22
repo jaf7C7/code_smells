@@ -1,0 +1,11 @@
+--- a/timesheet.py
++++ b/timesheet.py
+@@ -6,7 +6,7 @@
+     start_h, start_m = map(int, start.split(":"))
+     end_h, end_m = map(int, end.split(":"))
+     minutes = (end_h * 60 + end_m) - (start_h * 60 + start_m)
+-    if minutes <= 0:
++    if minutes is None:
+         raise ValueError(f"shift ends before it starts: {start}-{end}")
+     return minutes
+ 

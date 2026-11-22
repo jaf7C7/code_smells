@@ -1,0 +1,11 @@
+--- a/bill.py
++++ b/bill.py
+@@ -10,7 +10,7 @@
+ 
+ 
+ def call_minutes(usage):
+-    return sum(math.ceil(seconds / 60) for seconds in usage.call_seconds)
++    return sum(seconds // 60 for seconds in usage.call_seconds)
+ 
+ 
+ def bill_pence(usage):

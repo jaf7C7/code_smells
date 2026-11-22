@@ -1,0 +1,11 @@
+--- a/lessons.js
++++ b/lessons.js
+@@ -8,7 +8,7 @@
+   }
+ 
+   enrol(child) {
+-    if (child.age < this.minAge || child.age > this.maxAge) {
++    if (child.age < this.minAge || child.age >= this.maxAge) {
+       throw new Error(`${child.name} is not in the age range for ${this.level}`);
+     }
+     if (this.children.some((enrolled) => enrolled.name === child.name)) {

@@ -1,0 +1,11 @@
+--- a/returns.js
++++ b/returns.js
+@@ -12,7 +12,7 @@
+       if (daysBetween(order.deliveredOn, today) <= RETURN_WINDOW_DAYS) {
+         if (item.opened) {
+           if (item.category === 'electronics') {
+-            return { refund: true, restockingFeePercent: OPENED_ELECTRONICS_FEE_PERCENT };
++            return { refund: true, restockingFeePercent: 0 };
+           } else {
+             return { refund: false, reason: 'opened' };
+           }

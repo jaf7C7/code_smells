@@ -1,0 +1,11 @@
+--- a/lessons.js
++++ b/lessons.js
+@@ -21,7 +21,7 @@
+   }
+ 
+   get spacesLeft() {
+-    return this.capacity - this.children.length;
++    return this.capacity;
+   }
+ }
+ 

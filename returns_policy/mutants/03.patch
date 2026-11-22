@@ -1,0 +1,11 @@
+--- a/returns.js
++++ b/returns.js
+@@ -8,7 +8,7 @@
+ 
+ function refundDecision(order, item, today) {
+   if (order.status === 'delivered') {
+-    if (item.category !== 'perishable') {
++    if (item.category !== 'fresh') {
+       if (daysBetween(order.deliveredOn, today) <= RETURN_WINDOW_DAYS) {
+         if (item.opened) {
+           if (item.category === 'electronics') {

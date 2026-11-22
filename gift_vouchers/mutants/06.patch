@@ -1,0 +1,8 @@
+--- a/vouchers.py
++++ b/vouchers.py
+@@ -28,4 +28,4 @@
+ def checkout(book, basket_pence, code, today):
+     if not book.is_valid(code, today):
+         return basket_pence
+-    return max(basket_pence - book.value_of(code), 0)
++    return max(basket_pence + book.value_of(code), 0)

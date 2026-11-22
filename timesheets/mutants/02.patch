@@ -1,0 +1,8 @@
+--- a/timesheet.py
++++ b/timesheet.py
+@@ -18,4 +18,4 @@
+ def weekly_pay_pence(shifts, hourly_rate_pence):
+     hours = weekly_hours(shifts)
+     overtime = max(hours - STANDARD_WEEK_HOURS, 0)
+-    return round((hours - overtime + overtime * OVERTIME_MULTIPLIER) * hourly_rate_pence)
++    return round((hours - overtime + overtime) * hourly_rate_pence)

@@ -1,0 +1,11 @@
+--- a/bill.py
++++ b/bill.py
+@@ -14,7 +14,7 @@
+ 
+ 
+ def bill_pence(usage):
+-    calls = max(call_minutes(usage) - 300, 0) * 8
++    calls = max(call_minutes(usage) - 300, 0) * 7
+     texts = max(usage.texts - 100, 0) * 5
+     data = math.ceil(max(usage.data_mb - 5120, 0) / 1024) * 300
+     return 1500 + calls + texts + data

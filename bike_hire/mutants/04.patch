@@ -1,0 +1,11 @@
+--- a/hire.js
++++ b/hire.js
+@@ -12,7 +12,7 @@
+ }
+ 
+ function isOverdue(hire) {
+-  return hoursOut(hire) > MAX_HIRE_HOURS;
++  return hoursOut(hire) >= MAX_HIRE_HOURS;
+ }
+ 
+ module.exports = { charge, isOverdue };

@@ -1,0 +1,11 @@
+--- a/vouchers.py
++++ b/vouchers.py
+@@ -16,7 +16,7 @@
+ 
+     def is_valid(self, code, today):
+         voucher = self._vouchers.get(code)
+-        if voucher is None or code in self._redeemed or today > voucher.expires:
++        if voucher is None or today > voucher.expires:
+             return False
+         self._redeemed.add(code)
+         return True

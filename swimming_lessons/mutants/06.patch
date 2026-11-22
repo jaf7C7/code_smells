@@ -1,0 +1,11 @@
+--- a/lessons.js
++++ b/lessons.js
+@@ -15,7 +15,7 @@
+       throw new Error(`${child.name} is already enrolled in ${this.level}`);
+     }
+     if (this.children.length >= this.capacity) {
+-      throw new Error(`${this.level} is full`);
++      throw new Error(`Lesson is full`);
+     }
+     this.children.push(child);
+   }

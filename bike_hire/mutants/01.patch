@@ -1,0 +1,11 @@
+--- a/hire.js
++++ b/hire.js
+@@ -4,7 +4,7 @@
+ const MAX_HIRE_HOURS = 24;
+ 
+ function hoursOut(hire) {
+-  return Math.max(1, Math.ceil((Date.now() - hire.startedAt) / HOUR_MS));
++  return Math.max(1, Math.floor((Date.now() - hire.startedAt) / HOUR_MS));
+ }
+ 
+ function charge(hire) {

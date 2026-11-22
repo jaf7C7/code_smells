@@ -1,0 +1,11 @@
+--- a/timesheet.py
++++ b/timesheet.py
+@@ -12,7 +12,7 @@
+ 
+ 
+ def weekly_hours(shifts):
+-    return sum(minutes_between(start, end) for start, end in shifts) / 60
++    return sum(minutes_between(start, end) for start, end in shifts) // 60
+ 
+ 
+ def weekly_pay_pence(shifts, hourly_rate_pence):
