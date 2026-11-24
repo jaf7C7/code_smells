@@ -1,0 +1,11 @@
+--- a/machine.js
++++ b/machine.js
+@@ -27,7 +27,7 @@
+   }
+ 
+   insertCoin(coin) {
+-    if (!this.coinFloat.has(coin)) {
++    if (coin <= 0) {
+       throw new Error(`Coin not accepted: ${coin}`);
+     }
+     this.loadFloat(coin, 1);

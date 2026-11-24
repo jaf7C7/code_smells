@@ -1,0 +1,11 @@
+--- a/quiz.py
++++ b/quiz.py
+@@ -40,7 +40,7 @@
+             1 for (_, expected), given in zip(self.questions[round_number], answers)
+             if given.strip().lower() == expected.lower()
+         )
+-        if self.jokers.get(team) == round_number:
++        if team in self.jokers:
+             correct *= 2
+         self.scores[team] += correct
+         return correct

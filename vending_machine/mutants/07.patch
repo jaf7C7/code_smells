@@ -1,0 +1,11 @@
+--- a/machine.js
++++ b/machine.js
+@@ -89,7 +89,7 @@
+ 
+   needsService() {
+     const latest = this.temperatureReadings.slice(-3);
+-    return latest.length === 3 && latest.every((celsius) => celsius > this.maxTemperature);
++    return latest.length === 3 && latest.every((celsius) => celsius >= this.maxTemperature);
+   }
+ }
+ 

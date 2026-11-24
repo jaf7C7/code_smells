@@ -1,0 +1,11 @@
+--- a/quiz.py
++++ b/quiz.py
+@@ -53,7 +53,7 @@
+         position = 0
+         previous = None
+         for index, (team, score) in enumerate(self.standings(), start=1):
+-            if score != previous:
++            if True:
+                 position = index
+                 previous = score
+             lines.append(f"{position}. {team} ({score})")

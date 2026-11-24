@@ -1,0 +1,10 @@
+--- a/machine.js
++++ b/machine.js
+@@ -36,7 +36,6 @@
+ 
+   refund() {
+     const coins = this.payOut(this.credit);
+-    this.credit = 0;
+     return coins;
+   }
+ 

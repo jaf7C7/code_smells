@@ -1,0 +1,11 @@
+--- a/quiz.py
++++ b/quiz.py
+@@ -46,7 +46,7 @@
+         return correct
+ 
+     def standings(self):
+-        return sorted(self.scores.items(), key=lambda item: (-item[1], item[0]))
++        return sorted(self.scores.items(), key=lambda item: -item[1])
+ 
+     def scoreboard(self):
+         lines = []

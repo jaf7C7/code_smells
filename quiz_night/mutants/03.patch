@@ -1,0 +1,11 @@
+--- a/quiz.py
++++ b/quiz.py
+@@ -21,7 +21,7 @@
+         return sorted(name for name in self.teams if name not in self.paid)
+ 
+     def prize_pot(self):
+-        entries = sum(len(self.teams[team]) for team in self.paid)
++        entries = len(self.paid)
+         return entries * self.entry_fee * self.prize_share
+ 
+     def add_question(self, round_number, text, answer):

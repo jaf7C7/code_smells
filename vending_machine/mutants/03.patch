@@ -1,0 +1,11 @@
+--- a/machine.js
++++ b/machine.js
+@@ -45,7 +45,7 @@
+     if (this.isSoldOut(code)) {
+       throw new Error(`${slot.name} is sold out`);
+     }
+-    if (this.credit < slot.price) {
++    if (this.credit <= slot.price) {
+       throw new Error(`Insert ${slot.price - this.credit}p more`);
+     }
+     const change = this.payOut(this.credit - slot.price);

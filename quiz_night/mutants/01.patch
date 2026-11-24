@@ -1,0 +1,11 @@
+--- a/quiz.py
++++ b/quiz.py
+@@ -9,8 +9,6 @@
+         self.jokers = {}
+ 
+     def register_team(self, name, players):
+-        if name in self.teams:
+-            raise ValueError(f"Team name taken: {name}")
+         self.teams[name] = list(players)
+         self.scores[name] = 0
+ 

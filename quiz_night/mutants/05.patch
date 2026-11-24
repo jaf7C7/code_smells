@@ -1,0 +1,11 @@
+--- a/quiz.py
++++ b/quiz.py
+@@ -38,7 +38,7 @@
+     def mark_round(self, team, round_number, answers):
+         correct = sum(
+             1 for (_, expected), given in zip(self.questions[round_number], answers)
+-            if given.strip().lower() == expected.lower()
++            if given.lower() == expected.lower()
+         )
+         if self.jokers.get(team) == round_number:
+             correct *= 2

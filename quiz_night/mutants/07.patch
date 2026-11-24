@@ -1,0 +1,11 @@
+--- a/quiz.py
++++ b/quiz.py
+@@ -31,8 +31,6 @@
+         return [f"{number}. {text}" for number, (text, _) in enumerate(self.questions[round_number], start=1)]
+ 
+     def play_joker(self, team, round_number):
+-        if team in self.jokers:
+-            raise ValueError(f"{team} has already played their joker")
+         self.jokers[team] = round_number
+ 
+     def mark_round(self, team, round_number, answers):

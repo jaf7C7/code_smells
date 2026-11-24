@@ -1,0 +1,11 @@
+--- a/machine.js
++++ b/machine.js
+@@ -78,7 +78,7 @@
+     const sold = new Map();
+     this.salesLog.forEach((sale) => sold.set(sale.code, (sold.get(sale.code) ?? 0) + 1));
+     return [...sold]
+-      .sort(([codeA, a], [codeB, b]) => b - a || codeA.localeCompare(codeB))
++      .sort(([codeA, a], [codeB, b]) => b - a || codeB.localeCompare(codeA))
+       .slice(0, count)
+       .map(([code]) => this.slots.get(code).name);
+   }

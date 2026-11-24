@@ -1,0 +1,11 @@
+--- a/machine.js
++++ b/machine.js
+@@ -19,7 +19,7 @@
+   }
+ 
+   isSoldOut(code) {
+-    return this.slots.get(code).count === 0;
++    return this.slots.get(code).count < 0;
+   }
+ 
+   loadFloat(coin, count) {

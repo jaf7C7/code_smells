@@ -1,0 +1,11 @@
+--- a/machine.js
++++ b/machine.js
+@@ -59,7 +59,7 @@
+     const coins = [];
+     let remaining = amount;
+     for (const coin of COINS) {
+-      const used = Math.min(Math.floor(remaining / coin), this.coinFloat.get(coin));
++      const used = Math.floor(remaining / coin);
+       coins.push(...Array(used).fill(coin));
+       remaining -= used * coin;
+     }
