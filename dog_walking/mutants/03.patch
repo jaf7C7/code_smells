@@ -1,0 +1,11 @@
+--- a/util/util.go
++++ b/util/util.go
+@@ -18,7 +18,7 @@
+ }
+ 
+ func WeekStart(t time.Time) time.Time {
+-	daysSinceMonday := (int(t.Weekday()) + 6) % 7
++	daysSinceMonday := int(t.Weekday()) % 7
+ 	return time.Date(t.Year(), t.Month(), t.Day()-daysSinceMonday, 0, 0, 0, 0, t.Location())
+ }
+ 

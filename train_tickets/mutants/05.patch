@@ -1,0 +1,11 @@
+--- a/booking.go
++++ b/booking.go
+@@ -14,7 +14,7 @@
+ 			return train, nil
+ 		}
+ 		if strings.Contains(err.Error(), "sold out") {
+-			continue
++			return "", err
+ 		}
+ 		return "", err
+ 	}

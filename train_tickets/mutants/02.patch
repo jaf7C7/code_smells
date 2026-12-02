@@ -1,0 +1,11 @@
+--- a/reservations.go
++++ b/reservations.go
+@@ -27,7 +27,7 @@
+ 	if free < seats {
+ 		return fmt.Errorf("train %s is sold out (%d seats left)", train, free)
+ 	}
+-	r.free[train] = free - seats
++	r.free[train] = free
+ 	return nil
+ }
+ 

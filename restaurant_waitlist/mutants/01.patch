@@ -1,0 +1,11 @@
+--- a/waitlist.go
++++ b/waitlist.go
+@@ -20,7 +20,7 @@
+ func (w *Waitlist) Join(p Party) error {
+ 	w.Lock()
+ 	defer w.Unlock()
+-	if p.Size < 1 || p.Size > largestParty {
++	if p.Size < 1 || p.Size >= largestParty {
+ 		return fmt.Errorf("%s: we seat parties of 1 to %d", p.Name, largestParty)
+ 	}
+ 	if len(w.Parties) >= w.maxParties {

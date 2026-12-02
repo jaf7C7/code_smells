@@ -1,0 +1,11 @@
+--- a/rounds.go
++++ b/rounds.go
+@@ -50,7 +50,7 @@
+ 
+ func (r Round) Next(from time.Time) time.Time {
+ 	if !from.After(r.First) {
+-		return r.First
++		return from
+ 	}
+ 	period := r.EveryWeeks * daysPerWeek
+ 	daysSince := int(from.Sub(r.First).Hours() / 24)

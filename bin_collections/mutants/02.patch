@@ -1,0 +1,11 @@
+--- a/rounds.go
++++ b/rounds.go
+@@ -54,7 +54,7 @@
+ 	}
+ 	period := r.EveryWeeks * daysPerWeek
+ 	daysSince := int(from.Sub(r.First).Hours() / 24)
+-	periods := (daysSince + period - 1) / period
++	periods := daysSince/period + 1
+ 	return r.First.AddDate(0, 0, periods*period)
+ }
+ 

@@ -1,0 +1,11 @@
+--- a/settings.go
++++ b/settings.go
+@@ -30,7 +30,7 @@
+ 	}
+ 	s := Defaults()
+ 	for key, value := range saved {
+-		if _, known := s.values[key]; !known {
++		if _, known := s.values[key]; known {
+ 			return nil, fmt.Errorf("settings file: unknown setting %q", key)
+ 		}
+ 		s.values[key] = value

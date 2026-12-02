@@ -1,0 +1,11 @@
+--- a/settings.go
++++ b/settings.go
+@@ -42,7 +42,7 @@
+ 	switch key {
+ 	case "volume":
+ 		n, ok := value.(int)
+-		if !ok || n < 0 || n > maxVolume {
++		if !ok || n < 0 || n >= maxVolume {
+ 			return fmt.Errorf("volume must be a whole number from 0 to %d, not %v", maxVolume, value)
+ 		}
+ 	case "difficulty":

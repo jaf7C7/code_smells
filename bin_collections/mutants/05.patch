@@ -1,0 +1,11 @@
+--- a/rounds.go
++++ b/rounds.go
+@@ -10,7 +10,7 @@
+ 
+ const daysPerWeek = 7
+ 
+-var binTypes = []string{"general", "recycling", "garden"}
++var binTypes = []string{"general", "recycling", "garden", "compost"}
+ 
+ type Round struct {
+ 	Street     string

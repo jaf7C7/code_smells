@@ -1,0 +1,11 @@
+--- a/settings.go
++++ b/settings.go
+@@ -51,7 +51,7 @@
+ 			return fmt.Errorf("difficulty must be one of %v, not %v", difficulties, value)
+ 		}
+ 	case "subtitles":
+-		if _, ok := value.(bool); !ok {
++		if _, ok := value.(string); !ok {
+ 			return fmt.Errorf("subtitles must be on or off, not %v", value)
+ 		}
+ 	default:

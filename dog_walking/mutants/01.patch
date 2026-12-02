@@ -1,0 +1,11 @@
+--- a/util/util.go
++++ b/util/util.go
+@@ -7,7 +7,7 @@
+ )
+ 
+ func FormatPence(pence int) string {
+-	return fmt.Sprintf("£%d.%02d", pence/100, pence%100)
++	return fmt.Sprintf("£%d.%02d", pence/100, pence%10)
+ }
+ 
+ func Plural(n int, word string) string {

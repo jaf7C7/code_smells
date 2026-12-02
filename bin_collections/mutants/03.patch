@@ -1,0 +1,11 @@
+--- a/rounds.go
++++ b/rounds.go
+@@ -61,7 +61,7 @@
+ func ForStreet(rounds []Round, street string) []Round {
+ 	var found []Round
+ 	for _, r := range rounds {
+-		if strings.EqualFold(r.Street, street) {
++		if r.Street == street {
+ 			found = append(found, r)
+ 		}
+ 	}

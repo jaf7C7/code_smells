@@ -1,0 +1,11 @@
+--- a/rounds.go
++++ b/rounds.go
+@@ -74,7 +74,7 @@
+ func Upcoming(rounds []Round, street string, from time.Time) []string {
+ 	var lines []string
+ 	for _, r := range ForStreet(rounds, street) {
+-		lines = append(lines, fmt.Sprintf("%s: %s", r.Bin, r.Next(from).Format("Mon 2 Jan")))
++		lines = append(lines, fmt.Sprintf("%s: %s", r.Bin, r.First.Format("Mon 2 Jan")))
+ 	}
+ 	return lines
+ }

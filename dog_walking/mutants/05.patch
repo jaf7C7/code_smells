@@ -1,0 +1,11 @@
+--- a/rota/rota.go
++++ b/rota/rota.go
+@@ -21,7 +21,7 @@
+ 	end := start.AddDate(0, 0, daysPerWeek)
+ 	var thisWeek []Walk
+ 	for _, w := range walks {
+-		if !w.When.Before(start) && w.When.Before(end) {
++		if w.When.After(start) && w.When.Before(end) {
+ 			thisWeek = append(thisWeek, w)
+ 		}
+ 	}

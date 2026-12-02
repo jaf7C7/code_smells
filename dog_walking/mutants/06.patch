@@ -1,0 +1,11 @@
+--- a/billing/billing.go
++++ b/billing/billing.go
+@@ -14,7 +14,7 @@
+ 
+ func Invoice(owner string, walks int) string {
+ 	price := pencePerWalk
+-	if walks >= regularWalks {
++	if walks > regularWalks {
+ 		price -= regularDiscountPence
+ 	}
+ 	return fmt.Sprintf("%s: %s, %s", owner, util.Plural(walks, "walk"), util.FormatPence(walks*price))

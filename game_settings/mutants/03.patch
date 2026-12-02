@@ -1,0 +1,11 @@
+--- a/settings.go
++++ b/settings.go
+@@ -17,7 +17,7 @@
+ 
+ func Defaults() *Settings {
+ 	return &Settings{values: map[string]any{
+-		"volume":     80,
++		"volume":     70,
+ 		"difficulty": "normal",
+ 		"subtitles":  false,
+ 	}}

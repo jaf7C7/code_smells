@@ -1,0 +1,11 @@
+--- a/rota/rota.go
++++ b/rota/rota.go
+@@ -25,7 +25,7 @@
+ 			thisWeek = append(thisWeek, w)
+ 		}
+ 	}
+-	slices.SortFunc(thisWeek, func(a, b Walk) int { return a.When.Compare(b.When) })
++	slices.SortFunc(thisWeek, func(a, b Walk) int { return b.When.Compare(a.When) })
+ 	var lines []string
+ 	for _, w := range thisWeek {
+ 		lines = append(lines, fmt.Sprintf("%s %s (%s)", w.When.Format("Mon 15:04"), w.Dog, util.Initials(w.Walker)))

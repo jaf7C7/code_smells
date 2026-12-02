@@ -1,0 +1,11 @@
+--- a/rounds.go
++++ b/rounds.go
+@@ -32,7 +32,7 @@
+ 		panic(err)
+ 	}
+ 	weeks, err := strconv.Atoi(fields[3])
+-	if err != nil || weeks < 1 {
++	if err != nil || weeks < 0 {
+ 		panic(fmt.Sprintf("bin round %q: bad number of weeks", line))
+ 	}
+ 	return Round{Street: fields[0], Bin: fields[1], First: first, EveryWeeks: weeks}

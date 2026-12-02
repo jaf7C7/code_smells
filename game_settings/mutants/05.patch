@@ -1,0 +1,11 @@
+--- a/settings.go
++++ b/settings.go
+@@ -9,7 +9,7 @@
+ 
+ const maxVolume = 100
+ 
+-var difficulties = []string{"easy", "normal", "hard"}
++var difficulties = []string{"easy", "normal"}
+ 
+ type Settings struct {
+ 	values map[string]any

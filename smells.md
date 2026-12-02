@@ -4,7 +4,8 @@ Use the **index** to scan quickly. Read the **full entries** when you need the
 detail: each one has a definition, review heuristics, legitimate exceptions,
 smells it's easily confused with, a before/after example and the named
 refactorings that fix it. The examples are in Python and JavaScript; an
-**In Go** note says how each smell shows up, or is fixed, in Go.
+**In Go** note says how each smell shows up, or is fixed, in Go. The
+final section covers smells specific to Go, with Go examples.
 
 The examples are deliberately generic. None of them uses an exercise's domain,
 so reading this won't spoil an exercise.
@@ -21,6 +22,10 @@ so reading this won't spoil an exercise.
 | Meszaros | Gerard Meszaros, *xUnit Test Patterns* (2007) |
 | van Deursen | van Deursen, Moonen, van den Bergh & Kok, "Refactoring Test Code" (2001) |
 | Carr | James Carr, "TDD Anti-Patterns" (blog post, 2006) |
+| Go CRC | The Go wiki, *Go Code Review Comments* (go.dev/wiki/CodeReviewComments) |
+| Harsanyi | Teiva Harsanyi, *100 Go Mistakes and How to Avoid Them* (2022); numbers are the book's mistake numbers |
+| Cheney | Dave Cheney, "Don't just check errors, handle them gracefully" (blog post, 2016) |
+| Pike | Rob Pike, "Go Proverbs" (talk, 2015) |
 
 Refactoring names in **Fixes** lines come from Fowler's catalogue (2nd ed.) unless
 marked otherwise.
@@ -89,6 +94,16 @@ marked otherwise.
 | [Test Code Duplication](#test-code-duplication) | The same setup or steps copied from test to test | Meszaros |
 | [The Liar](#the-liar) | A test that runs the code but can't fail | Carr |
 
+### Go-specific
+
+| Smell | In one line | Source |
+|---|---|---|
+| [Panic for Errors](#panic-for-errors) | `panic` (or `log.Fatal`) for failures the caller should handle | Go CRC; Harsanyi #48 |
+| [Error String Matching](#error-string-matching) | Deciding what to do by reading `err.Error()` | Cheney; Harsanyi #50, #51 |
+| [`any` Everywhere](#any-everywhere) | `any` where a real type would do, recovered by type assertions | Pike; Harsanyi #8 |
+| [Leaky Embedding](#leaky-embedding) | Embedding that makes the inner type's methods part of your API by accident | Harsanyi #10 |
+| [Grab-Bag Package](#grab-bag-package) | A `util`/`common` package of unrelated helpers | Go CRC; Harsanyi #13 |
+
 ### Easily-confused pairs
 
 | These two… | …differ like this |
@@ -112,6 +127,11 @@ marked otherwise.
 | Deeply Nested Conditionals vs Long Function | One job with the wrong shape (flatten it), vs several jobs (extract them) |
 | The Liar vs Conditional Test Logic | An assertion that always runs but can't fail, vs one that may not run at all |
 | Test Code Duplication vs Duplicated Code | The same smell in tests, where it's made worse by "it's only a test" |
+| Panic for Errors vs Swallowed Exceptions | Turning an ordinary failure into a crash, vs turning it into silence. Both deny the caller the error |
+| Error String Matching vs Fragile Test | The same coupling to message text, in production code vs in tests |
+| `any` Everywhere vs Primitive Obsession | No type at all, vs too weak a type |
+| Leaky Embedding vs Refused Bequest | Embedding that hands callers too much, vs embedding the outer type then has to refuse |
+| Grab-Bag Package vs Divergent Change | A package with no single reason to exist, vs one module with several reasons to change |
 
 ---
 
@@ -2241,3 +2261,257 @@ test("formats a date for the UK", () => {
 nil`, or that calls the function and checks nothing at all.
 
 **Fixes** Assert the exact expected value (Meszaros: Derived Value, Expected Object) · Run a mutation tester to find the liars · Delete the test if no one can say what it should check
+
+---
+
+# Go-specific
+
+These smells come from Go's own design: errors as values, implicit
+interfaces, embedding and packages. Refactoring names marked (Go) aren't in
+Fowler's catalogue.
+
+## Panic for Errors
+
+*Go CRC* ("Don't Panic"); *Harsanyi* #48
+
+A function panics, or calls `log.Fatal` / `os.Exit`, for a failure its caller
+could reasonably handle: bad input, a missing file, a lookup that finds
+nothing. The signature promises a result, so callers don't expect a crash,
+and the only way to handle the failure is `recover`. Go CRC: "Don't use panic
+for normal error handling. Use error and multiple return values."
+
+**Spot it**
+- `panic(fmt.Sprintf(...))` or `panic(err)` on a path that real input can reach
+- `log.Fatal` or `os.Exit` anywhere outside `main`
+- Callers (or tests) wrapping calls in `defer func() { recover() }()`
+
+**Not a smell when** the panic marks a programmer error that can't be handled
+(an impossible state, a broken invariant), or it's a `MustX` helper for
+values fixed at compile time, such as `regexp.MustCompile` on a literal.
+Then a `MustX` sits alongside a normal `X` that returns an error.
+
+**Confused with** [Swallowed Exceptions](#swallowed-exceptions) (the failure
+hidden instead of made fatal) and [Defensive Noise](#defensive-noise).
+
+```go
+// Before
+func ParsePort(s string) int {
+	n, err := strconv.Atoi(s)
+	if err != nil || n < 1 || n > 65535 {
+		panic(fmt.Sprintf("bad port %q", s))
+	}
+	return n
+}
+```
+```go
+// After
+func ParsePort(s string) (int, error) {
+	n, err := strconv.Atoi(s)
+	if err != nil || n < 1 || n > 65535 {
+		return 0, fmt.Errorf("bad port %q", s)
+	}
+	return n, nil
+}
+```
+
+**Fixes** Return an `error` (Go) · Keep a `MustX` wrapper only for
+compile-time constants · Move `log.Fatal` to `main`
+
+---
+
+## Error String Matching
+
+*Cheney*: "comparing the string form of an error is, in my opinion, a code
+smell". *Harsanyi* #50, #51.
+
+Code decides what to do by looking at an error's text:
+`strings.Contains(err.Error(), "not found")`, or `err.Error() == "..."`. The
+message exists for people. Reword it, translate it or wrap it with more
+context and the check silently stops matching, so the program takes the wrong
+branch with no compile error. It usually means the producer never gave
+callers anything better to check.
+
+**Spot it**
+- `err.Error()` inside an `if` or `switch`
+- Error messages that "must not change" because something parses them
+- Errors created with `errors.New` or `fmt.Errorf` inside the function, with
+  no exported sentinel or type that callers could check
+
+**Not a smell when** the string goes only to a person, as in a log line or a
+message on screen. Wrapping with `%v` instead of `%w` is not a smell on its
+own either: it deliberately keeps an internal error out of your API (Go blog,
+"Working with Errors in Go 1.13").
+
+**Confused with** [Fragile Test](#fragile-test) (the same coupling to message
+text, in tests) and [Primitive Obsession](#primitive-obsession) (a string
+standing in for a type).
+
+```go
+// Before
+if err := store.Delete(id); err != nil {
+	if strings.Contains(err.Error(), "no such") {
+		return nil // already gone
+	}
+	return err
+}
+```
+```go
+// After: the producer exports something to check
+var ErrNotFound = errors.New("not found")
+// ...
+//   return fmt.Errorf("delete %s: %w", id, ErrNotFound)
+
+if err := store.Delete(id); err != nil && !errors.Is(err, ErrNotFound) {
+	return err
+}
+```
+
+**Fixes** Export a sentinel error (`errors.Is`) or an error type (`errors.As`)
+(Go) · Wrap with `%w` where the cause is part of the API · Introduce a
+predicate such as `IsNotFound(err)` (Go)
+
+---
+
+## `any` Everywhere
+
+*Pike* ("interface{} says nothing"); *Harsanyi* #8
+
+Values typed `any` (`interface{}`) where a real type would do: a
+`map[string]any` of settings, an `any` parameter, a `[]any` of records. The
+compiler can no longer check anything, so every reader has to recover the
+type with an assertion or a type switch, and a wrong guess is a run-time
+panic or a silently zero value.
+
+**Spot it**
+- `x.(int)`, `x.(string)`, `v, ok := x.(T)` scattered across the code
+- A type switch whose `default` returns an error or a zero value
+- A signature that tells you nothing (`func Apply(change any) error`)
+
+**Not a smell when** the function really accepts any type (`fmt.Println`,
+`json.Marshal`), or you're at a boundary decoding data whose shape you
+genuinely don't know. Decode into a real type as soon as you can.
+
+**Confused with** [Primitive Obsession](#primitive-obsession) (too weak a
+type, vs no type at all) and [Repeated Switches](#repeated-switches) (the
+type switches it breeds).
+
+```go
+// Before
+func Area(shape map[string]any) float64 {
+	switch shape["kind"] {
+	case "circle":
+		r := shape["radius"].(float64)
+		return math.Pi * r * r
+	default:
+		return shape["width"].(float64) * shape["height"].(float64)
+	}
+}
+```
+```go
+// After
+type Shape interface{ Area() float64 }
+
+type Circle struct{ Radius float64 }
+
+func (c Circle) Area() float64 { return math.Pi * c.Radius * c.Radius }
+```
+
+**Fixes** Introduce a struct for the data (Go) · A small interface for the
+behaviour · Generics where the code is the same for every type · Decode at
+the boundary
+
+---
+
+## Leaky Embedding
+
+*Harsanyi* #10
+
+An exported struct embeds a type for convenience, and embedding promotes
+*every* exported method and field of the inner type into the outer type's
+API. Callers can now call methods they were never meant to have: `Lock` and
+`Unlock` on an embedded `sync.Mutex`, or the raw mutators of an embedded
+collection that skip the outer type's rules. Once callers depend on them, you
+can't take them back.
+
+**Spot it**
+- `sync.Mutex`, `sync.RWMutex` or a storage type embedded in an exported struct
+- Callers using promoted methods that bypass the outer type's own methods
+- An invariant (a limit, a count, an ordering) that callers can break without
+  going through the type
+
+**Not a smell when** the outer type really is the inner type plus extras and
+every promoted method is meant to be public, e.g. a wrapper that adds one
+method to a `bufio.Reader`. Embedding a mutex in an *unexported* type is
+also fine.
+
+**Confused with** [Refused Bequest](#refused-bequest) (embedding the outer
+type then has to refuse), [Insider Trading](#insider-trading) (here it's
+outsiders who get the access) and [Middle Man](#middle-man) (what you get if
+you replace every promoted method with a forwarder).
+
+```go
+// Before: callers can Lock() it themselves, or change N without locking
+type Counter struct {
+	sync.Mutex
+	N int
+}
+```
+```go
+// After
+type Counter struct {
+	mu sync.Mutex
+	n  int
+}
+
+func (c *Counter) Inc() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.n++
+}
+```
+
+**Fixes** Replace the embedding with a named unexported field (Go) · Encapsulate Collection · Hide Delegate (expose only what you mean to)
+
+---
+
+## Grab-Bag Package
+
+*Go CRC* ("Package Names"); *Harsanyi* #13
+
+A package named for what it *contains* rather than what it *provides*:
+`util`, `common`, `helpers`, `shared`, `misc`. Its contents are unrelated, so
+the name tells callers nothing (`util.Format` formats what?), every package
+imports it, and anything without an obvious home ends up there. Go CRC:
+"Avoid meaningless package names like util, common, misc, api, types, and
+interfaces."
+
+**Spot it**
+- `import ".../util"` in most packages, each using a different function
+- Functions in it that only one package calls
+- Qualified names that need a comment to explain them
+
+**Not a smell when** the package does have one purpose and a name that says
+so, e.g. `money` or `slug`. A small `internal/` package is fine, as long as
+it's named for what it does.
+
+**Confused with** [Divergent Change](#divergent-change) (one module, several
+reasons to change) and [Feature Envy](#feature-envy) (each helper belongs
+with the code that uses it).
+
+```go
+// Before
+package util
+
+func Slugify(title string) string { /* ... */ }
+func PenceToPounds(p int) string  { /* ... */ }
+func IsWeekend(t time.Time) bool  { /* ... */ }
+```
+```go
+// After: each function lives with its callers, or in a package named for
+// what it provides
+package blog   // slugify, unexported, next to the only code that needs it
+package money  // money.Format(p)
+```
+
+**Fixes** Move Function (to the package that uses it) · Extract a package
+named for what it provides (Go) · Inline the package away

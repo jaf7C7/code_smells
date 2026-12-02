@@ -1,0 +1,11 @@
+--- a/frontdesk/frontdesk.go
++++ b/frontdesk/frontdesk.go
+@@ -12,7 +12,7 @@
+ 	defer w.Unlock()
+ 	var b strings.Builder
+ 	for i, p := range w.Parties {
+-		fmt.Fprintf(&b, "%d. %s (%d)\n", i+1, p.Name, p.Size)
++		fmt.Fprintf(&b, "%d. %s (%d)\n", i, p.Name, p.Size)
+ 	}
+ 	return b.String()
+ }

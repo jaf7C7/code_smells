@@ -1,0 +1,11 @@
+--- a/reservations.go
++++ b/reservations.go
+@@ -17,7 +17,7 @@
+ }
+ 
+ func (r *Reservations) Reserve(train string, seats int) error {
+-	if seats > maxSeatsPerBooking {
++	if seats >= maxSeatsPerBooking {
+ 		return fmt.Errorf("cannot book %d seats: the limit is %d per booking", seats, maxSeatsPerBooking)
+ 	}
+ 	free, ok := r.free[train]

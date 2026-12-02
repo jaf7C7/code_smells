@@ -1,0 +1,11 @@
+--- a/waitlist.go
++++ b/waitlist.go
+@@ -23,7 +23,7 @@
+ 	if p.Size < 1 || p.Size > largestParty {
+ 		return fmt.Errorf("%s: we seat parties of 1 to %d", p.Name, largestParty)
+ 	}
+-	if len(w.Parties) >= w.maxParties {
++	if len(w.Parties) > w.maxParties {
+ 		return fmt.Errorf("%s: the waitlist is full", p.Name)
+ 	}
+ 	if w.Position(p.Name) > 0 {

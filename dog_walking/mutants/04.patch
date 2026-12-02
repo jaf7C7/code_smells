@@ -1,0 +1,11 @@
+--- a/util/util.go
++++ b/util/util.go
+@@ -25,7 +25,7 @@
+ func Initials(name string) string {
+ 	var initials strings.Builder
+ 	for _, word := range strings.Fields(name) {
+-		initials.WriteString(strings.ToUpper(word[:1]))
++		initials.WriteString(word[:1])
+ 	}
+ 	return initials.String()
+ }

@@ -1,0 +1,10 @@
+--- a/frontdesk/frontdesk.go
++++ b/frontdesk/frontdesk.go
+@@ -24,6 +24,6 @@
+ 	if position == 0 {
+ 		return false
+ 	}
+-	w.Remove(position - 1)
++	w.Remove(position)
+ 	return true
+ }

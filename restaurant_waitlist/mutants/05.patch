@@ -1,0 +1,11 @@
+--- a/queue.go
++++ b/queue.go
+@@ -17,7 +17,7 @@
+ 
+ func (q *Queue) Remove(i int) Party {
+ 	p := q.Parties[i]
+-	q.Parties = slices.Delete(q.Parties, i, i+1)
++	q.Parties = slices.Delete(q.Parties, i, i)
+ 	return p
+ }
+ 
