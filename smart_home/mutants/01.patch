@@ -1,0 +1,11 @@
+--- a/device.go
++++ b/device.go
+@@ -31,7 +31,7 @@
+ func (d *Device) IsOn() bool { return d.on }
+ 
+ func (d *Device) SetBrightness(percent int) error {
+-	if percent < 0 || percent > 100 {
++	if percent < 0 || percent >= 100 {
+ 		return fmt.Errorf("%s: brightness %d%% is out of range", d.name, percent)
+ 	}
+ 	d.brightness = percent

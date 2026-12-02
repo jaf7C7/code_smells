@@ -1,0 +1,11 @@
+--- a/schedule.go
++++ b/schedule.go
+@@ -23,7 +23,7 @@
+ }
+ 
+ func (s Show) Slot() string {
+-	return formatTime(s.StartHour, s.StartMinute) + "-" + formatTime(s.EndHour, s.EndMinute) + " " + s.Title
++	return formatTime(s.StartHour, s.StartMinute) + "-" + formatTime(s.EndHour, s.StartMinute) + " " + s.Title
+ }
+ 
+ func (s Show) OnAirAt(hour, minute int) bool {

@@ -1,0 +1,11 @@
+--- a/mortgage.go
++++ b/mortgage.go
+@@ -7,7 +7,7 @@
+ 
+ const (
+ 	monthsPerYear  = 12
+-	incomeMultiple = 4.5
++	incomeMultiple = 4
+ )
+ 
+ type Mortgage struct {

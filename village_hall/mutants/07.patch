@@ -1,0 +1,11 @@
+--- a/repairs.go
++++ b/repairs.go
+@@ -14,7 +14,7 @@
+ }
+ 
+ func (h *Hall) MarkRepaired(ticket int) error {
+-	if ticket < 1 || ticket > len(h.repairs) {
++	if ticket < 1 || ticket > len(h.repairs)+1 {
+ 		return fmt.Errorf("no repair ticket %d", ticket)
+ 	}
+ 	h.repairs[ticket-1].Done = true

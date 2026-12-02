@@ -1,0 +1,11 @@
+--- a/trips.go
++++ b/trips.go
+@@ -38,7 +38,7 @@
+ 	return []string{
+ 		trip.Leader.Mobile,
+ 		trip.Leader.School.OfficePhone,
+-		trip.Coach.Operator.Insurer.Phone,
++		trip.Leader.Mobile,
+ 	}
+ }
+ 

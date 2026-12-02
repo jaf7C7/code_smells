@@ -1,0 +1,11 @@
+--- a/rink.go
++++ b/rink.go
+@@ -73,7 +73,7 @@
+ 		return fmt.Errorf("%s: only %d places left", session, r.sessionCapacity-r.sessionBooked[session])
+ 	}
+ 	r.sessionBooked[session] += skaters
+-	r.sessionTakings += skaters * sessionPencePerSkate
++	r.sessionTakings += sessionPencePerSkate
+ 	return nil
+ }
+ 

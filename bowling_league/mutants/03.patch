@@ -1,0 +1,12 @@
+--- a/league.go
++++ b/league.go
+@@ -37,9 +37,6 @@
+ 	// score, rounded down. Bowlers who average more than the basis get
+ 	// nothing rather than a negative handicap
+ 	gap := handicapBasis - avg
+-	if gap < 0 {
+-		return 0
+-	}
+ 	return gap * handicapPercent / 100
+ }
+ 

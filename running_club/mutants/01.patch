@@ -1,0 +1,11 @@
+--- a/subscriptions.go
++++ b/subscriptions.go
+@@ -6,7 +6,7 @@
+ 
+ func Renew(m *Member, today time.Time) {
+ 	start := m.PaidUntil
+-	if start.Before(today) {
++	if start.After(today) {
+ 		start = today
+ 	}
+ 	m.PaidUntil = start.AddDate(1, 0, 0)

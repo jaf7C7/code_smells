@@ -1,0 +1,11 @@
+--- a/rink.go
++++ b/rink.go
+@@ -98,7 +98,7 @@
+ }
+ 
+ func (r *Rink) Resurfaced(at time.Time) {
+-	r.iceLastResurfaced = at
++	r.iceLastResurfaced = at.Add(-resurfaceInterval)
+ }
+ 
+ func (r *Rink) ResurfaceDue(now time.Time) bool {

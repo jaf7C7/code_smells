@@ -1,0 +1,9 @@
+--- a/lamp.go
++++ b/lamp.go
+@@ -5,5 +5,5 @@
+ }
+ 
+ func NewLamp(name string) *Lamp {
+-	return &Lamp{Device{name: name, brightness: 100}}
++	return &Lamp{Device{name: name, brightness: 50}}
+ }

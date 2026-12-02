@@ -1,0 +1,11 @@
+--- a/order.go
++++ b/order.go
+@@ -69,7 +69,7 @@
+ 	if n > maxTyres {
+ 		n = maxTyres
+ 	}
+-	return minutesForBooking + n*minutesPerTyre
++	return n * minutesPerTyre
+ }
+ 
+ func (o *Order) Ticket() string {

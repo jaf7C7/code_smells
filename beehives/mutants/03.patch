@@ -1,0 +1,11 @@
+--- a/hives.go
++++ b/hives.go
+@@ -4,7 +4,7 @@
+ 
+ const (
+ 	framesPerSuper       = 10
+-	kgPerCappedFrame     = 2.5
++	kgPerCappedFrame     = 2
+ 	harvestPercent       = 80
+ 	addSuperPercent      = 50
+ 	maxSupers            = 4

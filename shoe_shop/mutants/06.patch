@@ -1,0 +1,11 @@
+--- a/shop.go
++++ b/shop.go
+@@ -69,7 +69,7 @@
+ 			return 0, err
+ 		}
+ 		if shoe.Model == model && stocked == wanted {
+-			pairs += shoe.Pairs
++			pairs = shoe.Pairs
+ 		}
+ 	}
+ 	return pairs, nil

@@ -1,0 +1,11 @@
+--- a/scores.go
++++ b/scores.go
+@@ -44,7 +44,7 @@
+ 		if c := cmp.Compare(s.points[b], s.points[a]); c != 0 {
+ 			return c
+ 		}
+-		return cmp.Compare(a, b)
++		return cmp.Compare(b, a)
+ 	})
+ 	return houses
+ }

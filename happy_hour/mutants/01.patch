@@ -1,0 +1,11 @@
+--- a/prices.go
++++ b/prices.go
+@@ -20,7 +20,7 @@
+ 	if t.Weekday() == time.Saturday || t.Weekday() == time.Sunday {
+ 		return false
+ 	}
+-	return t.Hour() >= happyHourStarts && t.Hour() < happyHourEnds
++	return t.Hour() > happyHourStarts && t.Hour() < happyHourEnds
+ }
+ 
+ func Price(d Drink) int {

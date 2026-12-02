@@ -1,0 +1,11 @@
+--- a/survey.go
++++ b/survey.go
+@@ -41,7 +41,7 @@
+ func Totals(sightings []Sighting) map[string]int {
+ 	totals := map[string]int{}
+ 	for _, s := range sightings {
+-		totals[s.Species] += s.Count
++		totals[s.Species] = s.Count
+ 	}
+ 	return totals
+ }

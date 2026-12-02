@@ -1,0 +1,11 @@
+--- a/weather.go
++++ b/weather.go
+@@ -35,7 +35,7 @@
+ 	s := Summary{Count: len(readings), MinTempC: math.Inf(1), MaxTempC: math.Inf(-1)}
+ 	total := 0.0
+ 	for _, r := range readings {
+-		s.MinTempC = min(s.MinTempC, r.TempC)
++		s.MinTempC = min(s.MaxTempC, r.TempC)
+ 		s.MaxTempC = max(s.MaxTempC, r.TempC)
+ 		total += r.TempC
+ 		s.TotalRainMm += r.RainMm

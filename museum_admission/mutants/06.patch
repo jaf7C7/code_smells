@@ -1,0 +1,11 @@
+--- a/admission.go
++++ b/admission.go
+@@ -40,7 +40,7 @@
+ 						return Decision{Admitted: true}
+ 					} else if v.Age < minUnaccompaniedAge {
+ 						return Decision{Admitted: true, PricePence: childPence}
+-					} else if v.Age >= concessionAge {
++					} else if v.Age > concessionAge {
+ 						return Decision{Admitted: true, PricePence: concessionPence}
+ 					} else {
+ 						return Decision{Admitted: true, PricePence: adultPence}

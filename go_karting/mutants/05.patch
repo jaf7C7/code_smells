@@ -1,0 +1,11 @@
+--- a/session.go
++++ b/session.go
+@@ -44,7 +44,7 @@
+ }
+ 
+ func (s *Session) Fastest() []Lap {
+-	slices.SortFunc(s.laps, func(a, b Lap) int { return cmp.Compare(a.Time, b.Time) })
++	slices.SortFunc(s.laps, func(a, b Lap) int { return cmp.Compare(b.Time, a.Time) })
+ 	return s.laps
+ }
+ 

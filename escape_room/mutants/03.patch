@@ -1,0 +1,11 @@
+--- a/game.go
++++ b/game.go
+@@ -39,7 +39,7 @@
+ }
+ 
+ func (g *Game) Escaped() bool {
+-	return len(g.solved) == len(g.answers)
++	return len(g.solved) >= 2
+ }
+ 
+ func (g *Game) Hint() error {

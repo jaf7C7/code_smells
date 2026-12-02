@@ -1,0 +1,11 @@
+--- a/minutes.go
++++ b/minutes.go
+@@ -64,7 +64,7 @@
+ 	}
+ 	var emails []Email
+ 	for _, member := range recipients {
+-		emails = append(emails, Email{To: member.Email, Subject: subject, Body: Render(m, member.ActionsOnly)})
++		emails = append(emails, Email{To: member.Email, Subject: subject, Body: Render(m, false)})
+ 	}
+ 	return emails
+ }

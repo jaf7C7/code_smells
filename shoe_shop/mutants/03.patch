@@ -1,0 +1,11 @@
+--- a/shop.go
++++ b/shop.go
+@@ -10,7 +10,7 @@
+ 
+ func parseSize(size string) (system string, number float64, err error) {
+ 	system, digits, found := strings.Cut(size, " ")
+-	if !found || (system != "UK" && system != "EU") {
++	if !found || (system != "UK" && system == "EU") {
+ 		return "", 0, fmt.Errorf("not a shoe size: %q", size)
+ 	}
+ 	number, err = strconv.ParseFloat(digits, 64)

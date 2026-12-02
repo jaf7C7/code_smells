@@ -1,0 +1,11 @@
+--- a/confirmation.go
++++ b/confirmation.go
+@@ -33,7 +33,7 @@
+ 
+ func stayLine(s Stay, loc *time.Location) string {
+ 	guests := fmt.Sprintf("%d guests", s.Guests)
+-	if s.Guests == 1 {
++	if s.Guests <= 0 {
+ 		guests = "1 guest"
+ 	}
+ 	return fmt.Sprintf("%s (%s): %s", s.Cottage, guests, dates(s, loc))

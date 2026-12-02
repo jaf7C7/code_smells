@@ -1,0 +1,11 @@
+--- a/allergens.go
++++ b/allergens.go
+@@ -36,7 +36,7 @@
+ func Allergens(d Dish) []string {
+ 	var found []string
+ 	for _, ingredient := range d.Ingredients {
+-		allergen, ok := allergenIn[strings.ToLower(ingredient)]
++		allergen, ok := allergenIn[ingredient]
+ 		if ok && !slices.Contains(found, allergen) {
+ 			found = append(found, allergen)
+ 		}

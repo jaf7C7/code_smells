@@ -1,0 +1,11 @@
+--- a/bill.go
++++ b/bill.go
+@@ -30,7 +30,7 @@
+ }
+ 
+ func (b *Bill) AddFor(diner string, pence int) error {
+-	if !slices.Contains(b.diners, diner) {
++	if slices.Contains(b.diners, diner) {
+ 		return fmt.Errorf("%s is not at this table", diner)
+ 	}
+ 	b.own[diner] += pence

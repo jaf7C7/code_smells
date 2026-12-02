@@ -1,0 +1,11 @@
+--- a/timetable.go
++++ b/timetable.go
+@@ -18,7 +18,7 @@
+ 	if candidates > roomSeats {
+ 		return Sitting{}, fmt.Errorf("%s seats %d, but %d candidates are sitting %s %s", room, roomSeats, candidates, subject, paper)
+ 	}
+-	if extraTimeCandidates > candidates {
++	if extraTimeCandidates > roomSeats {
+ 		return Sitting{}, fmt.Errorf("%d candidates need extra time, but only %d are sitting %s %s", extraTimeCandidates, candidates, subject, paper)
+ 	}
+ 	duration := time.Duration(durationMinutes) * time.Minute

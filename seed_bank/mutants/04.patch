@@ -1,0 +1,11 @@
+--- a/ledger.go
++++ b/ledger.go
+@@ -25,7 +25,7 @@
+ 
+ func (l *Ledger) Withdraw(d *Drawer, variety string, packets int) error {
+ 	available := d.packets[variety]
+-	if available < packets {
++	if available <= packets {
+ 		return fmt.Errorf("only %d %s in drawer %s", available, variety, d.label)
+ 	}
+ 	if available == packets {

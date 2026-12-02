@@ -1,0 +1,11 @@
+--- a/mortgage.go
++++ b/mortgage.go
+@@ -44,7 +44,7 @@
+ 	var months []Month
+ 	balance := m.Principal
+ 	for n := 1; balance > 0; n++ {
+-		interest := int64(math.Round(float64(balance) * m.monthlyRate()))
++		interest := int64(math.Round(float64(m.Principal) * m.monthlyRate()))
+ 		repaid := min(payment-interest, balance)
+ 		balance -= repaid
+ 		months = append(months, Month{Number: n, Interest: interest, Repaid: repaid, Balance: balance})

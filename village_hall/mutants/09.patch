@@ -1,0 +1,11 @@
+--- a/keys.go
++++ b/keys.go
+@@ -3,7 +3,7 @@
+ import "fmt"
+ 
+ func (h *Hall) IssueKey(key int, holder string) error {
+-	if current, out := h.keyHolders[key]; out {
++	if current, out := h.keyHolders[key]; out && current == "" {
+ 		return fmt.Errorf("key %d is already with %s", key, current)
+ 	}
+ 	h.keyHolders[key] = holder

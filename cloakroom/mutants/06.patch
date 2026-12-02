@@ -1,0 +1,11 @@
+--- a/cloakroom.go
++++ b/cloakroom.go
+@@ -36,7 +36,7 @@
+ 
+ func Collect(c *Cloakroom, ticket int) (string, error) {
+ 	item, ok := c.Item(ticket)
+-	if !ok {
++	if ok {
+ 		return "", fmt.Errorf("ticket %d: nothing on that peg", ticket)
+ 	}
+ 	return item, nil

@@ -1,0 +1,11 @@
+--- a/crossing.go
++++ b/crossing.go
+@@ -22,7 +22,7 @@
+ }
+ 
+ func New(timings Timings, show func(Signal)) (*Crossing, error) {
+-	if timings.Amber <= 0 || timings.Walk <= 0 || timings.Clearance <= 0 {
++	if timings.Amber <= 0 || timings.Walk < 0 || timings.Clearance <= 0 {
+ 		return nil, errors.New("every phase needs a positive duration")
+ 	}
+ 	return &Crossing{timings: timings, show: show}, nil

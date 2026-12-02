@@ -1,0 +1,11 @@
+--- a/league.go
++++ b/league.go
+@@ -54,7 +54,7 @@
+ 		a := away.Games[i] + away.Handicap
+ 		if h > a {
+ 			hp++
+-		} else if a > h {
++		} else {
+ 			ap++
+ 		}
+ 		ht += h

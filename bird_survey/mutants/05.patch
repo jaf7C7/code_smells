@@ -1,0 +1,11 @@
+--- a/survey.go
++++ b/survey.go
+@@ -21,7 +21,7 @@
+ 	for scanner.Scan() {
+ 		line := strings.TrimSpace(scanner.Text())
+ 		if line == "" {
+-			continue
++			break
+ 		}
+ 		fields := strings.Split(line, ",")
+ 		if len(fields) != 3 {

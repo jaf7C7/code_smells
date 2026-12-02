@@ -1,0 +1,11 @@
+--- a/ledger.go
++++ b/ledger.go
+@@ -15,7 +15,7 @@
+ 	for _, n := range d.packets {
+ 		stored += n
+ 	}
+-	if stored+packets > d.capacity {
++	if stored+packets >= d.capacity {
+ 		return fmt.Errorf("drawer %s has room for %d more packets", d.label, d.capacity-stored)
+ 	}
+ 	d.packets[variety] += packets

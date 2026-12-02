@@ -4,3 +4,9 @@
 [submodule "report_export"]
 	path = report_export
 	url = ../code_smells-report_export.git
+[submodule "meter_readings"]
+	path = meter_readings
+	url = ../code_smells-meter_readings.git
+[submodule "parcel_lockers"]
+	path = parcel_lockers
+	url = ../code_smells-parcel_lockers.git

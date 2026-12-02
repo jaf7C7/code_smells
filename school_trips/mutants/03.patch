@@ -1,0 +1,11 @@
+--- a/trips.go
++++ b/trips.go
+@@ -44,7 +44,7 @@
+ 
+ func ClaimLetter(trip Trip) string {
+ 	return fmt.Sprintf("Dear %s, %s wishes to claim for coach %s (operated by %s) on the trip to %s.",
+-		trip.Coach.Operator.Insurer.Name,
++		trip.Coach.Operator.Name,
+ 		trip.Leader.School.Name,
+ 		trip.Coach.Registration,
+ 		trip.Coach.Operator.Name,

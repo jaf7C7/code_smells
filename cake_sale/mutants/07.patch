@@ -1,0 +1,9 @@
+--- a/sale.go
++++ b/sale.go
+@@ -47,5 +47,5 @@
+ }
+ 
+ func FormatPence(pence int) string {
+-	return fmt.Sprintf("£%d.%02d", pence/100, pence%100)
++	return fmt.Sprintf("£%d.%d", pence/100, pence%100)
+ }

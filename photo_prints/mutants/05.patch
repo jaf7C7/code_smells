@@ -1,0 +1,11 @@
+--- a/prints.go
++++ b/prints.go
+@@ -59,7 +59,7 @@
+ 	for _, item := range order.Items {
+ 		receipt, err := printer.Print(toPrint(item), options)
+ 		if err != nil {
+-			return 0, fmt.Errorf("order for %s: %w", order.Customer, err)
++			continue
+ 		}
+ 		total += receipt.Pence
+ 	}

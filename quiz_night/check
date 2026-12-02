@@ -12,6 +12,9 @@ runs=3
 
 if [ -f "$here/package.json" ]; then
   test_cmd=("$here/node_modules/.bin/jest" --silent)
+elif [ -f "$here/go.mod" ]; then
+  # -count=1 stops go test reusing cached results, so each run really runs.
+  test_cmd=(go test -count=1 ./...)
 else
   test_cmd=("$here/.venv/bin/python" -m pytest -q -p no:cacheprovider)
 fi

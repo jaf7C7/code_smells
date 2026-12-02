@@ -1,0 +1,11 @@
+--- a/count.go
++++ b/count.go
+@@ -60,7 +60,7 @@
+ 	for name, n := range c.votes {
+ 		share := 0.0
+ 		if valid > 0 {
+-			share = math.Round(float64(n)/float64(valid)*1000) / 10
++			share = math.Round(float64(n)/float64(valid)*100) / 10
+ 		}
+ 		results = append(results, Result{Candidate: name, Votes: n, Share: share})
+ 	}

@@ -1,0 +1,11 @@
+--- a/claims.go
++++ b/claims.go
+@@ -33,7 +33,7 @@
+ }
+ 
+ func Settle(policy Policy, claim Claim) (string, error) {
+-	coverStarts := policy.Starts.AddDate(0, 0, waitingPeriodDays)
++	coverStarts := policy.Starts.AddDate(0, 0, waitingPeriodDays-1)
+ 	if claim.Date.Before(coverStarts) {
+ 		return "", fmt.Errorf("treatment on %s is before cover starts on %s",
+ 			claim.Date.Format(time.DateOnly), coverStarts.Format(time.DateOnly))

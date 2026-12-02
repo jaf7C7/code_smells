@@ -1,0 +1,11 @@
+--- a/readers.go
++++ b/readers.go
+@@ -32,7 +32,7 @@
+ 	if pounds > t.LimitPounds {
+ 		return fmt.Errorf("£%.2f: %w", pounds, ErrOverLimit)
+ 	}
+-	t.payments = append(t.payments, pounds)
++	t.payments = append(t.payments, pounds*100)
+ 	return nil
+ }
+ 

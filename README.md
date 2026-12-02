@@ -1,8 +1,8 @@
 # Code smell exercises
 
-Each directory here is a small, self-contained Python or JavaScript
+Each directory here is a small, self-contained Python, JavaScript or Go
 project that exhibits **exactly one** code smell from
-[`../smells.txt`](../smells.txt). Everything else in
+[`smells.md`](smells.md). Everything else in
 it is meant to be clean. Your job:
 
 1. **Identify** the smell -- by name, where it is, and why it qualifies.
@@ -17,16 +17,17 @@ and are in no particular order.
 
 ```
 <exercise>/
-  *.py / *.js        production code
-  test_*.py / *.test.js
+  *.py / *.js / *.go           production code
+  test_*.py / *.test.js / *_test.go
   mutants/*.patch    each introduces one bug into the production code
   check              runs the tests against the real code and each mutant
   .answer            the answer, base64-encoded so you don't see it by accident
   requirements.txt + .venv/        (Python: its own pytest)
   package.json + node_modules/     (JavaScript: its own jest)
+  go.mod                           (Go: standard library only)
 ```
 
-A couple of exercises are git repositories with a `TASK.md` describing
+A few exercises are git repositories with a `TASK.md` describing
 a change someone wants: for those, the history (`git log --stat`) and
 the task are part of the evidence.
 
@@ -38,6 +39,7 @@ Sometimes the smell is in the tests rather than the production code.
 cd <exercise>
 .venv/bin/python -m pytest      # Python
 npx jest                        # JavaScript
+go test ./...                   # Go
 ```
 
 ## The check script

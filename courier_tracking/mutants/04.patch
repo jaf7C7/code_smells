@@ -1,0 +1,11 @@
+--- a/tracking.go
++++ b/tracking.go
+@@ -44,7 +44,7 @@
+ 	switch {
+ 	case due.Equal(today):
+ 		return "Out for delivery today"
+-	case due.Before(today):
++	case due.After(today):
+ 		return "Delayed: sorry, your parcel is running late"
+ 	case due.Equal(today.AddDate(0, 0, 1)):
+ 		return "Arriving tomorrow"

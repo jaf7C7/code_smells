@@ -1,0 +1,11 @@
+--- a/crossing.go
++++ b/crossing.go
+@@ -29,7 +29,7 @@
+ }
+ 
+ func (c *Crossing) Cross() {
+-	c.show(Signal{Traffic: "amber", Pedestrian: "red man"})
++	c.show(Signal{Traffic: "red", Pedestrian: "red man"})
+ 	time.Sleep(c.timings.Amber)
+ 	c.show(Signal{Traffic: "red", Pedestrian: "green man"})
+ 	time.Sleep(c.timings.Walk)

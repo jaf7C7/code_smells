@@ -1,0 +1,11 @@
+--- a/timetable.go
++++ b/timetable.go
+@@ -5,7 +5,7 @@
+ 	"time"
+ )
+ 
+-const extraTimePercent = 25
++const extraTimePercent = 20
+ 
+ type Sitting struct {
+ 	Start        time.Time

@@ -1,0 +1,11 @@
+--- a/moorings.go
++++ b/moorings.go
+@@ -31,7 +31,7 @@
+ 	if v.ShorePower {
+ 		perNight += shorePowerPencePerNight
+ 	}
+-	chargedNights := v.Nights - v.Nights/nightsPerWeek
++	chargedNights := v.Nights - (v.Nights+1)/nightsPerWeek
+ 	fee := perNight * chargedNights
+ 	return fee + fee*h.VATPercent/100
+ }

@@ -1,0 +1,11 @@
+--- a/tolls.go
++++ b/tolls.go
+@@ -28,7 +28,7 @@
+ }
+ 
+ func (t Tariff) Charge(c Crossing) int {
+-	if c.Class == Motorbike {
++	if c.Class == Lorry {
+ 		return 0
+ 	}
+ 	pence := t.Base[c.Class]

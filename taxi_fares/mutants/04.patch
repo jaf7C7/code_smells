@@ -1,0 +1,9 @@
+--- a/fares.go
++++ b/fares.go
+@@ -29,5 +29,5 @@
+ }
+ 
+ func isNight(t time.Time) bool {
+-	return t.Hour() >= 22 || t.Hour() < 6
++	return t.Hour() > 22 || t.Hour() < 6
+ }

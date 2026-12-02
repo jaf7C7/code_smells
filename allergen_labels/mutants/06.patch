@@ -1,0 +1,11 @@
+--- a/allergens.go
++++ b/allergens.go
+@@ -22,7 +22,7 @@
+ 
+ type Dish struct {
+ 	Name        string   `json:"name"`
+-	Ingredients []string `json:"ingredients"`
++	Ingredients []string `json:"ingredient"`
+ }
+ 
+ func Load(r io.Reader) ([]Dish, error) {

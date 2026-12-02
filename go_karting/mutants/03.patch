@@ -1,0 +1,11 @@
+--- a/session.go
++++ b/session.go
+@@ -33,7 +33,7 @@
+ func (s *Session) Disqualify(driver string) {
+ 	for _, lap := range s.laps {
+ 		if lap.Driver == driver {
+-			s.total -= lap.Time
++			s.total += lap.Time
+ 		}
+ 	}
+ 	s.laps = slices.DeleteFunc(s.laps, func(lap Lap) bool { return lap.Driver == driver })

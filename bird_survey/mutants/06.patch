@@ -1,0 +1,11 @@
+--- a/survey.go
++++ b/survey.go
+@@ -33,7 +33,7 @@
+ 			continue
+ 		}
+ 		count, _ := strconv.Atoi(fields[2])
+-		sightings = append(sightings, Sighting{Date: date, Species: fields[1], Count: count})
++		sightings = append(sightings, Sighting{Date: date, Species: fields[1][1:], Count: count})
+ 	}
+ 	return sightings, nil
+ }

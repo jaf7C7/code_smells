@@ -1,0 +1,11 @@
+--- a/listings.go
++++ b/listings.go
+@@ -33,7 +33,7 @@
+ }
+ 
+ func (s Screening) ScreenFree() time.Time {
+-	return cleaning.After(s.Ends())
++	return cleaning.After(s.FilmStarts())
+ }
+ 
+ func (s Screening) Listing() string {

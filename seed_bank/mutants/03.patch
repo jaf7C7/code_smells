@@ -1,0 +1,11 @@
+--- a/ledger.go
++++ b/ledger.go
+@@ -18,7 +18,7 @@
+ 	if stored+packets > d.capacity {
+ 		return fmt.Errorf("drawer %s has room for %d more packets", d.label, d.capacity-stored)
+ 	}
+-	d.packets[variety] += packets
++	d.packets[variety] = packets
+ 	l.entries = append(l.entries, fmt.Sprintf("deposited %d %s in %s", packets, variety, d.label))
+ 	return nil
+ }

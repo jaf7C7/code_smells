@@ -1,0 +1,11 @@
+--- a/trips.go
++++ b/trips.go
+@@ -46,7 +46,7 @@
+ 	return fmt.Sprintf("Dear %s, %s wishes to claim for coach %s (operated by %s) on the trip to %s.",
+ 		trip.Coach.Operator.Insurer.Name,
+ 		trip.Leader.School.Name,
+-		trip.Coach.Registration,
++		trip.Destination,
+ 		trip.Coach.Operator.Name,
+ 		trip.Destination)
+ }

@@ -1,0 +1,11 @@
+--- a/schedule.go
++++ b/schedule.go
+@@ -11,7 +11,7 @@
+ }
+ 
+ func minutesSinceMidnight(hour, minute int) int {
+-	return hour*60 + minute
++	return hour*60 - minute
+ }
+ 
+ func formatTime(hour, minute int) string {

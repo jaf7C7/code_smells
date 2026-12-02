@@ -1,0 +1,11 @@
+--- a/sale.go
++++ b/sale.go
+@@ -38,7 +38,7 @@
+ func (s *Sale) TopStalls(n int) []string {
+ 	stalls := slices.Collect(maps.Keys(s.takings))
+ 	slices.SortFunc(stalls, func(a, b string) int {
+-		if c := cmp.Compare(s.takings[b], s.takings[a]); c != 0 {
++		if c := cmp.Compare(s.takings[a], s.takings[b]); c != 0 {
+ 			return c
+ 		}
+ 		return cmp.Compare(a, b)

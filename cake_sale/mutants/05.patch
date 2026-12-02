@@ -1,0 +1,11 @@
+--- a/sale.go
++++ b/sale.go
+@@ -41,7 +41,7 @@
+ 		if c := cmp.Compare(s.takings[b], s.takings[a]); c != 0 {
+ 			return c
+ 		}
+-		return cmp.Compare(a, b)
++		return cmp.Compare(b, a)
+ 	})
+ 	return stalls[:min(n, len(stalls))]
+ }

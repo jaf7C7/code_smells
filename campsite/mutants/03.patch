@@ -1,0 +1,11 @@
+--- a/campsite.go
++++ b/campsite.go
+@@ -63,7 +63,7 @@
+ 	delete(c.bookings, pitch)
+ 	perNight := pitchPencePerNight
+ 	if b.Electric {
+-		perNight += hookupPencePerNight
++		perNight = hookupPencePerNight
+ 	}
+ 	return b.Nights * perNight, nil
+ }

@@ -1,0 +1,10 @@
+--- a/allergens.go
++++ b/allergens.go
+@@ -41,7 +41,6 @@
+ 			found = append(found, allergen)
+ 		}
+ 	}
+-	slices.Sort(found)
+ 	return found
+ }
+ 

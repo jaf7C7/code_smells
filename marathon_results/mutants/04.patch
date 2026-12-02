@@ -1,0 +1,11 @@
+--- a/results.go
++++ b/results.go
+@@ -32,7 +32,7 @@
+ func Winner(runners []Runner) Runner {
+ 	winner := runners[0]
+ 	for _, r := range runners[1:] {
+-		if r.Time < winner.Time {
++		if r.Time > winner.Time {
+ 			winner = r
+ 		}
+ 	}

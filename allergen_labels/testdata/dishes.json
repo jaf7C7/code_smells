@@ -1,0 +1,8 @@
+[
+  {"name": "Pad thai", "ingredients": ["rice noodles", "peanut", "egg", "soy sauce", "prawns", "lime"]},
+  {"name": "Garden salad", "ingredients": ["lettuce", "tomato", "cucumber", "olive oil"]},
+  {"name": "Cheese scone", "ingredients": ["wheat flour", "butter", "cheese", "milk", "baking powder"]},
+  {"name": "Walnut brownie", "ingredients": ["Wheat flour", "Butter", "Egg", "Walnut", "cocoa", "sugar"]},
+  {"name": "Prawn cocktail", "ingredients": ["prawns", "lettuce", "mayonnaise", "paprika"]},
+  {"name": "Fruit salad", "ingredients": ["apple", "orange", "grape"]}
+]

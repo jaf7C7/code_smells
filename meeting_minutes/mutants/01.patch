@@ -1,0 +1,11 @@
+--- a/minutes.go
++++ b/minutes.go
+@@ -31,7 +31,7 @@
+ 
+ func Render(m Minutes, actionsOnly bool) string {
+ 	var b strings.Builder
+-	if actionsOnly {
++	if !actionsOnly {
+ 		fmt.Fprintf(&b, "Actions from the %s meeting, %s\n", m.Committee, m.Held)
+ 		for _, item := range m.Items {
+ 			if item.Action != "" {

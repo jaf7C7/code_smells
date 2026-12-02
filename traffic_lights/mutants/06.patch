@@ -1,0 +1,11 @@
+--- a/crossing.go
++++ b/crossing.go
+@@ -33,7 +33,7 @@
+ 	time.Sleep(c.timings.Amber)
+ 	c.show(Signal{Traffic: "red", Pedestrian: "green man"})
+ 	time.Sleep(c.timings.Walk)
+-	c.show(Signal{Traffic: "flashing amber", Pedestrian: "flashing green man"})
++	c.show(Signal{Traffic: "flashing amber", Pedestrian: "green man"})
+ 	time.Sleep(c.timings.Clearance)
+ 	c.show(Signal{Traffic: "green", Pedestrian: "red man"})
+ }

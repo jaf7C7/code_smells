@@ -1,0 +1,9 @@
+--- a/trips.go
++++ b/trips.go
+@@ -52,5 +52,5 @@
+ }
+ 
+ func SameInsurer(a, b Trip) bool {
+-	return a.Coach.Operator.Insurer.Name == b.Coach.Operator.Insurer.Name
++	return a.Coach.Operator.Name == b.Coach.Operator.Name
+ }

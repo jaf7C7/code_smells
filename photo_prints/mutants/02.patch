@@ -1,0 +1,11 @@
+--- a/prints.go
++++ b/prints.go
+@@ -5,7 +5,7 @@
+ var pricePence = map[string]int{
+ 	"6x4":  15,
+ 	"7x5":  40,
+-	"10x8": 150,
++	"10x8": 105,
+ }
+ 
+ type Print struct {

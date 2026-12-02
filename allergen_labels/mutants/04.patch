@@ -1,0 +1,11 @@
+--- a/allergens.go
++++ b/allergens.go
+@@ -50,7 +50,7 @@
+ 	if len(allergens) == 0 {
+ 		return d.Name + ": no listed allergens"
+ 	}
+-	return d.Name + ": contains " + strings.Join(allergens, ", ")
++	return d.Name + ": contains " + strings.Join(allergens, " and ")
+ }
+ 
+ func SafeFor(dishes []Dish, allergen string) []string {

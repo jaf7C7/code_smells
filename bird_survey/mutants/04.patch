@@ -1,0 +1,11 @@
+--- a/survey.go
++++ b/survey.go
+@@ -51,7 +51,7 @@
+ 	var busiest time.Time
+ 	for _, s := range sightings {
+ 		perDay[s.Date] += s.Count
+-		if perDay[s.Date] > perDay[busiest] {
++		if perDay[s.Date] < perDay[busiest] {
+ 			busiest = s.Date
+ 		}
+ 	}

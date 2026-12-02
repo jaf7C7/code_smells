@@ -1,0 +1,11 @@
+--- a/game.go
++++ b/game.go
+@@ -7,7 +7,7 @@
+ 	"time"
+ )
+ 
+-const hintPenalty = 2 * time.Minute
++const hintPenalty = time.Minute
+ 
+ var ErrNoHintsLeft = errors.New("no hints left")
+ 

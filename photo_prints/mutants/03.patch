@@ -1,0 +1,11 @@
+--- a/prints.go
++++ b/prints.go
+@@ -37,7 +37,7 @@
+ 	if !ok {
+ 		return Receipt{}, fmt.Errorf("%s: no such print size %q", p.Photo, p.Size)
+ 	}
+-	l.queue = append(l.queue, p.Photo+" "+p.Size)
++	l.queue = append(l.queue, p.Photo)
+ 	return Receipt{Photo: p.Photo, Pence: pence}, nil
+ }
+ 

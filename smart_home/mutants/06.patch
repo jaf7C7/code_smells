@@ -1,0 +1,11 @@
+--- a/rooms.go
++++ b/rooms.go
+@@ -12,7 +12,7 @@
+ 			continue
+ 		}
+ 		if err != nil {
+-			return err
++			continue
+ 		}
+ 	}
+ 	return nil

@@ -1,0 +1,11 @@
+--- a/schedule.go
++++ b/schedule.go
+@@ -28,7 +28,7 @@
+ 
+ func (s Show) OnAirAt(hour, minute int) bool {
+ 	now := minutesSinceMidnight(hour, minute)
+-	return minutesSinceMidnight(s.StartHour, s.StartMinute) <= now && now < minutesSinceMidnight(s.EndHour, s.EndMinute)
++	return minutesSinceMidnight(s.StartHour, s.StartMinute) < now && now < minutesSinceMidnight(s.EndHour, s.EndMinute)
+ }
+ 
+ func Clash(a, b Show) bool {

@@ -1,0 +1,11 @@
+--- a/readers.go
++++ b/readers.go
+@@ -29,7 +29,7 @@
+ }
+ 
+ func (t *Contactless) Pay(pounds float64) error {
+-	if pounds > t.LimitPounds {
++	if pounds >= t.LimitPounds {
+ 		return fmt.Errorf("£%.2f: %w", pounds, ErrOverLimit)
+ 	}
+ 	t.payments = append(t.payments, pounds)

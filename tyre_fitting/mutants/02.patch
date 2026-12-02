@@ -1,0 +1,11 @@
+--- a/order.go
++++ b/order.go
+@@ -34,7 +34,7 @@
+ 		return nil, fmt.Errorf("%s: an order is for 1 to %d tyres, not %d", reg, maxTyres, len(tyres))
+ 	}
+ 	for _, t := range tyres {
+-		if t.Size == "" || t.PricePence <= 0 {
++		if t.PricePence <= 0 {
+ 			return nil, fmt.Errorf("%s: invalid tyre %+v", reg, t)
+ 		}
+ 	}

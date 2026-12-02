@@ -1,0 +1,11 @@
+--- a/fares.go
++++ b/fares.go
+@@ -18,7 +18,7 @@
+ 
+ func Quote(metres int) (day, night int) {
+ 	day = 350 + distanceCharge(metres)
+-	return day, day * 3 / 2
++	return day, day * 3 / 4
+ }
+ 
+ func distanceCharge(metres int) int {

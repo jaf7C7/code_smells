@@ -1,0 +1,11 @@
+--- a/passes.go
++++ b/passes.go
+@@ -64,7 +64,7 @@
+ func (k Kind) String() string {
+ 	switch k {
+ 	case Day:
+-		return "day"
++		return "daily"
+ 	case Week:
+ 		return "week"
+ 	case Season:

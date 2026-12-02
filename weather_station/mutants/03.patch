@@ -1,0 +1,11 @@
+--- a/weather.go
++++ b/weather.go
+@@ -28,7 +28,7 @@
+ 			return force
+ 		}
+ 	}
+-	return len(beaufortLimitsKph)
++	return len(beaufortLimitsKph) - 1
+ }
+ 
+ func Summarise(readings []Reading) Summary {

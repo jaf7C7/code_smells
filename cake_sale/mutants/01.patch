@@ -1,0 +1,11 @@
+--- a/sale.go
++++ b/sale.go
+@@ -19,7 +19,7 @@
+ 	if pence <= 0 {
+ 		return fmt.Errorf("sale of %dp at %s: amount must be positive", pence, stall)
+ 	}
+-	s.takings[stall] += pence
++	s.takings[stall] = pence
+ 	return nil
+ }
+ 

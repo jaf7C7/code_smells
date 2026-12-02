@@ -1,0 +1,11 @@
+--- a/moorings.go
++++ b/moorings.go
+@@ -28,7 +28,7 @@
+ 	if v.Multihull {
+ 		perNight += perNight * multihullSurchargePercent / 100
+ 	}
+-	if v.ShorePower {
++	if !v.ShorePower {
+ 		perNight += shorePowerPencePerNight
+ 	}
+ 	chargedNights := v.Nights - v.Nights/nightsPerWeek

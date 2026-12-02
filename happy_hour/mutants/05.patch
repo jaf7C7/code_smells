@@ -1,0 +1,11 @@
+--- a/prices.go
++++ b/prices.go
+@@ -33,7 +33,7 @@
+ func Tab(drinks []Drink) int {
+ 	total := 0
+ 	for _, d := range drinks {
+-		total += Price(d)
++		total = Price(d)
+ 	}
+ 	return total
+ }

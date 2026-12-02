@@ -1,0 +1,11 @@
+--- a/claims.go
++++ b/claims.go
+@@ -45,7 +45,7 @@
+ 	}
+ 
+ 	age := claim.Date.Year() - policy.Pet.Born.Year()
+-	if policy.Pet.Born.AddDate(age, 0, 0).After(claim.Date) {
++	if policy.Pet.Born.AddDate(age, 0, 0).Before(claim.Date) {
+ 		age--
+ 	}
+ 

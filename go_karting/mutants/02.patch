@@ -1,0 +1,10 @@
+--- a/session.go
++++ b/session.go
+@@ -27,7 +27,6 @@
+ 
+ func (s *Session) Record(lap Lap) {
+ 	s.laps = append(s.laps, lap)
+-	s.total += lap.Time
+ }
+ 
+ func (s *Session) Disqualify(driver string) {

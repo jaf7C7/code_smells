@@ -1,0 +1,11 @@
+--- a/monitor.go
++++ b/monitor.go
+@@ -54,7 +54,7 @@
+ 	if !temp.Contains(latest.TempC) {
+ 		alerts = append(alerts, fmt.Sprintf("temperature %.1f°C outside %.1f-%.1f", latest.TempC, temp.Low, temp.High))
+ 	}
+-	if !ph.Contains(latest.PH) {
++	if ph.Contains(latest.PH) {
+ 		alerts = append(alerts, fmt.Sprintf("pH %.1f outside %.1f-%.1f", latest.PH, ph.Low, ph.High))
+ 	}
+ 	return alerts

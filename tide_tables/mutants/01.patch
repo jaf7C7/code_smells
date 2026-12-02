@@ -1,0 +1,11 @@
+--- a/tides.go
++++ b/tides.go
+@@ -12,7 +12,7 @@
+ func Pk(h []float64) []int {
+ 	var r []int
+ 	for i := 1; i < len(h)-1; i++ {
+-		if h[i] > h[i-1] && h[i] >= h[i+1] {
++		if h[i] >= h[i-1] && h[i] >= h[i+1] {
+ 			r = append(r, i)
+ 		}
+ 	}

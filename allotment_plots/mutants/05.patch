@@ -1,0 +1,9 @@
+--- a/reports.go
++++ b/reports.go
+@@ -13,5 +13,5 @@
+ }
+ 
+ func Position(name string) int {
+-	return slices.Index(WaitingList, name) + 1
++	return slices.Index(WaitingList, name)
+ }

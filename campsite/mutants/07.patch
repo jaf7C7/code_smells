@@ -1,0 +1,11 @@
+--- a/campsite.go
++++ b/campsite.go
+@@ -102,7 +102,7 @@
+ }
+ 
+ func (c *Campsite) UseShowerToken() error {
+-	if c.tokensUsed == c.tokensSold {
++	if c.tokensUsed > c.tokensSold {
+ 		return errors.New("no shower tokens left")
+ 	}
+ 	c.tokensUsed++

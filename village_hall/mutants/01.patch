@@ -1,0 +1,11 @@
+--- a/hire.go
++++ b/hire.go
+@@ -25,7 +25,7 @@
+ 		}
+ 	}
+ 	h.hirings = append(h.hirings, hiring)
+-	return hiring.Hours * rate, nil
++	return rate, nil
+ }
+ 
+ func (h *Hall) HiringsOn(day string) []Hiring {

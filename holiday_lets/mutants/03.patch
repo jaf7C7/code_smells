@@ -1,0 +1,11 @@
+--- a/confirmation.go
++++ b/confirmation.go
+@@ -40,7 +40,7 @@
+ }
+ 
+ func dates(s Stay, loc *time.Location) string {
+-	return fmt.Sprintf("check in from %s, check out by %s", when(s.Arrive, loc), when(s.Depart, loc))
++	return fmt.Sprintf("check in from %s, check out by %s", when(s.Arrive, loc), when(s.Arrive, loc))
+ }
+ 
+ func when(t time.Time, loc *time.Location) string {

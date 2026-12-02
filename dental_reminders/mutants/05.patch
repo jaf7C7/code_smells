@@ -1,0 +1,13 @@
+--- a/reminder.go
++++ b/reminder.go
+@@ -44,8 +44,8 @@
+ }
+ 
+ func firstName(name string) string {
+-	first, _, _ := strings.Cut(name, " ")
+-	return first
++	_, last, _ := strings.Cut(name, " ")
++	return last
+ }
+ 
+ func when(at, now time.Time) string {

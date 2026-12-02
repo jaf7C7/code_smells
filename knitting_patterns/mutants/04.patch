@@ -1,0 +1,11 @@
+--- a/pattern.go
++++ b/pattern.go
+@@ -46,7 +46,7 @@
+ 	}
+ 	name, ok := e.glossary[abbreviation]
+ 	if !ok {
+-		return fmt.Errorf("%q: unknown stitch %q", e.instruction, abbreviation)
++		return fmt.Errorf("%q: unknown stitch %q", step, abbreviation)
+ 	}
+ 	for range repeats {
+ 		e.stitches = append(e.stitches, name)

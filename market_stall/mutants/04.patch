@@ -1,0 +1,11 @@
+--- a/till.go
++++ b/till.go
+@@ -29,7 +29,7 @@
+ 	default:
+ 		return fmt.Errorf("unknown card reader %T", t.reader)
+ 	}
+-	t.takings += pence
++	t.takings = pence
+ 	return nil
+ }
+ 

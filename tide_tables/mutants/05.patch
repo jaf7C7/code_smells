@@ -1,0 +1,11 @@
+--- a/tides.go
++++ b/tides.go
+@@ -33,7 +33,7 @@
+ 		}
+ 	}
+ 	if s >= 0 {
+-		r = append(r, Win{s, len(h) - 1})
++		r = append(r, Win{s, len(h) - 2})
+ 	}
+ 	return r
+ }

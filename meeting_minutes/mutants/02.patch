@@ -1,0 +1,11 @@
+--- a/minutes.go
++++ b/minutes.go
+@@ -34,7 +34,7 @@
+ 	if actionsOnly {
+ 		fmt.Fprintf(&b, "Actions from the %s meeting, %s\n", m.Committee, m.Held)
+ 		for _, item := range m.Items {
+-			if item.Action != "" {
++			if item.Action == "" {
+ 				fmt.Fprintf(&b, "- %s\n", item.Action)
+ 			}
+ 		}

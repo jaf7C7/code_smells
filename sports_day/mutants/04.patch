@@ -1,0 +1,11 @@
+--- a/scores.go
++++ b/scores.go
+@@ -41,7 +41,7 @@
+ func (s *Scorer) Standings() []string {
+ 	houses := slices.Collect(maps.Keys(s.points))
+ 	slices.SortFunc(houses, func(a, b string) int {
+-		if c := cmp.Compare(s.points[b], s.points[a]); c != 0 {
++		if c := cmp.Compare(s.points[a], s.points[b]); c != 0 {
+ 			return c
+ 		}
+ 		return cmp.Compare(a, b)

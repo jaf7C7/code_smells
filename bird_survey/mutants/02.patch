@@ -1,0 +1,11 @@
+--- a/survey.go
++++ b/survey.go
+@@ -28,7 +28,7 @@
+ 			log.Printf("survey: skipping %q", line)
+ 			continue
+ 		}
+-		date, err := time.Parse(time.DateOnly, fields[0])
++		date, err := time.Parse(time.DateTime, fields[0])
+ 		if err != nil {
+ 			continue
+ 		}

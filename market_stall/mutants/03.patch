@@ -1,0 +1,11 @@
+--- a/till.go
++++ b/till.go
+@@ -23,7 +23,7 @@
+ 			return ErrDeclined
+ 		}
+ 	case *Contactless:
+-		if err := r.Pay(float64(pence) / 100); err != nil {
++		if err := r.Pay(float64(pence) / 10); err != nil {
+ 			return err
+ 		}
+ 	default:

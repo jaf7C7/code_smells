@@ -1,0 +1,11 @@
+--- a/fares.go
++++ b/fares.go
+@@ -8,7 +8,7 @@
+ 	vehiclePence            = 3200
+ 	vehicleAdultPence       = 600
+ 	vehicleChildPence       = 300
+-	weekendSurchargePercent = 25
++	weekendSurchargePercent = 20
+ 	groupSize               = 6
+ 	groupDiscountPercent    = 10
+ )

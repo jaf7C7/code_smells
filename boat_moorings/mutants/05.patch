@@ -1,0 +1,11 @@
+--- a/moorings.go
++++ b/moorings.go
+@@ -16,7 +16,7 @@
+ }
+ 
+ func (v *Visit) Extend(nights int) {
+-	v.Nights += nights
++	v.Nights = nights
+ }
+ 
+ type Harbour struct {

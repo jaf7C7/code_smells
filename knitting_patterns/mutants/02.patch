@@ -1,0 +1,11 @@
+--- a/pattern.go
++++ b/pattern.go
+@@ -36,7 +36,7 @@
+ func (e *Expander) addStep(step string) error {
+ 	abbreviation := step
+ 	repeats := 1
+-	if i := strings.LastIndexAny(step, "abcdefghijklmnopqrstuvwxyz"); i+1 < len(step) {
++	if i := strings.LastIndexAny(step, "abcdefghijklmnopqrstuvwxyz"); i+1 <= len(step) {
+ 		abbreviation = step[:i+1]
+ 		n, err := strconv.Atoi(step[i+1:])
+ 		if err != nil {

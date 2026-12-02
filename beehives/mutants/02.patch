@@ -1,0 +1,11 @@
+--- a/hives.go
++++ b/hives.go
+@@ -20,7 +20,7 @@
+ }
+ 
+ func NewHive(name string, supers, cappedFrames int) (Hive, error) {
+-	if supers < 0 || cappedFrames < 0 || cappedFrames > supers*framesPerSuper {
++	if supers < 0 || cappedFrames < -1 || cappedFrames > supers*framesPerSuper {
+ 		return Hive{}, fmt.Errorf("%s: %d capped frames won't fit in %d supers", name, cappedFrames, supers)
+ 	}
+ 	return Hive{Name: name, Supers: supers, CappedFrames: cappedFrames}, nil

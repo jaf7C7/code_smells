@@ -1,0 +1,10 @@
+--- a/cloakroom.go
++++ b/cloakroom.go
+@@ -17,7 +17,6 @@
+ 		return 0, fmt.Errorf("cannot take %s: all %d pegs are full", item, c.capacity)
+ 	}
+ 	ticket := c.nextTicket
+-	c.nextTicket++
+ 	c.pegs[ticket] = item
+ 	return ticket, nil
+ }

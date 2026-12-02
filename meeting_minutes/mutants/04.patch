@@ -1,0 +1,11 @@
+--- a/minutes.go
++++ b/minutes.go
+@@ -54,7 +54,7 @@
+ 	subject := fmt.Sprintf("%s minutes, %s", m.Committee, m.Held)
+ 	recipients := members
+ 	if draft {
+-		subject = "DRAFT: " + subject
++		subject = "DRAFT " + subject
+ 		recipients = nil
+ 		for _, member := range members {
+ 			if member.Officer {

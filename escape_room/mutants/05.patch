@@ -1,0 +1,11 @@
+--- a/game.go
++++ b/game.go
+@@ -43,7 +43,7 @@
+ }
+ 
+ func (g *Game) Hint() error {
+-	if g.hintsLeft == 0 {
++	if g.hintsLeft < 0 {
+ 		return ErrNoHintsLeft
+ 	}
+ 	g.hintsLeft--

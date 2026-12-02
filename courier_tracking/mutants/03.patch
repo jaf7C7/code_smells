@@ -1,0 +1,11 @@
+--- a/tracking.go
++++ b/tracking.go
+@@ -31,7 +31,7 @@
+ 	day := midnight(p.Dispatched)
+ 	for workingDays > 0 {
+ 		day = day.AddDate(0, 0, 1)
+-		if day.Weekday() != time.Saturday && day.Weekday() != time.Sunday {
++		if day.Weekday() != time.Saturday {
+ 			workingDays--
+ 		}
+ 	}

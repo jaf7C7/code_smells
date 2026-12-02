@@ -1,0 +1,11 @@
+--- a/rooms.go
++++ b/rooms.go
+@@ -30,7 +30,7 @@
+ 		switch {
+ 		case !a.IsOn():
+ 			lines = append(lines, a.Name()+": off")
+-		case isPlug(a):
++		case !isPlug(a):
+ 			lines = append(lines, a.Name()+": on")
+ 		default:
+ 			lines = append(lines, fmt.Sprintf("%s: on at %d%%", a.Name(), a.Brightness()))

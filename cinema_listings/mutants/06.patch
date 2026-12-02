@@ -1,0 +1,9 @@
+--- a/listings.go
++++ b/listings.go
+@@ -38,5 +38,5 @@
+ 
+ func (s Screening) Listing() string {
+ 	return fmt.Sprintf("%s %s (film starts %s, ends %s)",
+-		s.Start.Format("15:04"), s.Title, s.FilmStarts().Format("15:04"), s.Ends().Format("15:04"))
++		s.Start.Format("15:04"), s.Title, s.FilmStarts().Format("15:04"), s.Ends().Format("3:04"))
+ }

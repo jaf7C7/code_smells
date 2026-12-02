@@ -1,0 +1,11 @@
+--- a/tracking.go
++++ b/tracking.go
+@@ -46,7 +46,7 @@
+ 		return "Out for delivery today"
+ 	case due.Before(today):
+ 		return "Delayed: sorry, your parcel is running late"
+-	case due.Equal(today.AddDate(0, 0, 1)):
++	case due.Equal(today.AddDate(0, 0, 2)):
+ 		return "Arriving tomorrow"
+ 	default:
+ 		return "Arriving " + due.Format("Monday 2 January")

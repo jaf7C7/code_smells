@@ -1,0 +1,11 @@
+--- a/timetable.go
++++ b/timetable.go
+@@ -15,7 +15,7 @@
+ }
+ 
+ func Schedule(subject, paper, room, invigilator string, start time.Time, durationMinutes, candidates, roomSeats, extraTimeCandidates int) (Sitting, error) {
+-	if candidates > roomSeats {
++	if candidates >= roomSeats {
+ 		return Sitting{}, fmt.Errorf("%s seats %d, but %d candidates are sitting %s %s", room, roomSeats, candidates, subject, paper)
+ 	}
+ 	if extraTimeCandidates > candidates {

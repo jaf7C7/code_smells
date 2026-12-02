@@ -1,0 +1,9 @@
+--- a/confirmation.go
++++ b/confirmation.go
+@@ -44,5 +44,5 @@
+ }
+ 
+ func when(t time.Time, loc *time.Location) string {
+-	return t.In(loc).Format("Mon 2 Jan 15:04")
++	return t.UTC().Format("Mon 2 Jan 15:04")
+ }

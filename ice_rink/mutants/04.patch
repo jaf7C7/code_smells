@@ -1,0 +1,11 @@
+--- a/rink.go
++++ b/rink.go
+@@ -69,7 +69,7 @@
+ }
+ 
+ func (r *Rink) BookSession(session string, skaters int) error {
+-	if r.sessionBooked[session]+skaters > r.sessionCapacity {
++	if r.sessionBooked[session]+skaters >= r.sessionCapacity {
+ 		return fmt.Errorf("%s: only %d places left", session, r.sessionCapacity-r.sessionBooked[session])
+ 	}
+ 	r.sessionBooked[session] += skaters

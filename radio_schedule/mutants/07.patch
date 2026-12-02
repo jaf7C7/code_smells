@@ -1,0 +1,9 @@
+--- a/schedule.go
++++ b/schedule.go
+@@ -33,5 +33,5 @@
+ 
+ func Clash(a, b Show) bool {
+ 	return minutesSinceMidnight(a.StartHour, a.StartMinute) < minutesSinceMidnight(b.EndHour, b.EndMinute) &&
+-		minutesSinceMidnight(b.StartHour, b.StartMinute) < minutesSinceMidnight(a.EndHour, a.EndMinute)
++		minutesSinceMidnight(b.StartHour, b.StartMinute) <= minutesSinceMidnight(a.EndHour, a.EndMinute)
+ }

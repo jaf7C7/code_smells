@@ -1,0 +1,11 @@
+--- a/league.go
++++ b/league.go
+@@ -50,7 +50,7 @@
+ 	// a point for each game won, comparing scores with the handicap
+ 	// added. A drawn game scores nothing
+ 	for i := range home.Games {
+-		h := home.Games[i] + home.Handicap
++		h := home.Games[i]
+ 		a := away.Games[i] + away.Handicap
+ 		if h > a {
+ 			hp++

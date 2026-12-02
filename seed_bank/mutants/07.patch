@@ -1,0 +1,11 @@
+--- a/ledger.go
++++ b/ledger.go
+@@ -13,7 +13,7 @@
+ func (l *Ledger) Deposit(d *Drawer, variety string, packets int) error {
+ 	stored := 0
+ 	for _, n := range d.packets {
+-		stored += n
++		stored = n
+ 	}
+ 	if stored+packets > d.capacity {
+ 		return fmt.Errorf("drawer %s has room for %d more packets", d.label, d.capacity-stored)

@@ -1,0 +1,11 @@
+--- a/weather.go
++++ b/weather.go
+@@ -39,7 +39,7 @@
+ 		s.MaxTempC = max(s.MaxTempC, r.TempC)
+ 		total += r.TempC
+ 		s.TotalRainMm += r.RainMm
+-		if r.RainMm > 0 {
++		if r.RainMm > 1 {
+ 			s.WetHours++
+ 		}
+ 	}

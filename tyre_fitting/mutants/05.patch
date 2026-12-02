@@ -1,0 +1,11 @@
+--- a/order.go
++++ b/order.go
+@@ -26,7 +26,7 @@
+ }
+ 
+ func NewOrder(reg string, tyres []Tyre) (*Order, error) {
+-	reg = strings.ToUpper(strings.TrimSpace(reg))
++	reg = strings.ToUpper(reg)
+ 	if reg == "" {
+ 		return nil, errors.New("order has no registration")
+ 	}

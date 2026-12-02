@@ -1,0 +1,11 @@
+--- a/league.go
++++ b/league.go
+@@ -40,7 +40,7 @@
+ 	if gap < 0 {
+ 		return 0
+ 	}
+-	return gap * handicapPercent / 100
++	return (gap*handicapPercent + 99) / 100
+ }
+ 
+ func MatchPoints(home, away Side) (int, int) {

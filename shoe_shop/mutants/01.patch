@@ -1,0 +1,11 @@
+--- a/shop.go
++++ b/shop.go
+@@ -6,7 +6,7 @@
+ 	"strings"
+ )
+ 
+-const euOffset = 34
++const euOffset = 33
+ 
+ func parseSize(size string) (system string, number float64, err error) {
+ 	system, digits, found := strings.Cut(size, " ")

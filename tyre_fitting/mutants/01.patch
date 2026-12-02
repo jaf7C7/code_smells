@@ -1,0 +1,11 @@
+--- a/order.go
++++ b/order.go
+@@ -30,7 +30,7 @@
+ 	if reg == "" {
+ 		return nil, errors.New("order has no registration")
+ 	}
+-	if len(tyres) == 0 || len(tyres) > maxTyres {
++	if len(tyres) == 0 || len(tyres) > maxTyres+1 {
+ 		return nil, fmt.Errorf("%s: an order is for 1 to %d tyres, not %d", reg, maxTyres, len(tyres))
+ 	}
+ 	for _, t := range tyres {

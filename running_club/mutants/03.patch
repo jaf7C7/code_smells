@@ -1,0 +1,9 @@
+--- a/subscriptions.go
++++ b/subscriptions.go
+@@ -23,5 +23,5 @@
+ }
+ 
+ func IsVeteran(m Member, today time.Time) bool {
+-	return !m.Joined.AddDate(veteranYears, 0, 0).After(today)
++	return m.Joined.AddDate(veteranYears, 0, 0).Before(today)
+ }

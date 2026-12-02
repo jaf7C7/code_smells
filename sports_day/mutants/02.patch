@@ -1,0 +1,11 @@
+--- a/scores.go
++++ b/scores.go
+@@ -29,7 +29,7 @@
+ 	s.points = map[string]int{}
+ 	for _, race := range s.races {
+ 		for place, pupil := range race.Finishers {
+-			s.points[s.houses[pupil]] += pointsFor(place + 1)
++			s.points[s.houses[pupil]] = pointsFor(place + 1)
+ 		}
+ 	}
+ }

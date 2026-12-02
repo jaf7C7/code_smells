@@ -1,0 +1,11 @@
+--- a/cloakroom.go
++++ b/cloakroom.go
+@@ -9,7 +9,7 @@
+ }
+ 
+ func New(capacity int) *Cloakroom {
+-	return &Cloakroom{pegs: map[int]string{}, nextTicket: 1, capacity: capacity}
++	return &Cloakroom{pegs: map[int]string{}, nextTicket: 0, capacity: capacity}
+ }
+ 
+ func (c *Cloakroom) Hang(item string) (int, error) {

@@ -1,0 +1,11 @@
+--- a/game.go
++++ b/game.go
+@@ -24,7 +24,7 @@
+ 
+ func (g *Game) Solve(puzzle, guess string) (bool, error) {
+ 	answer, ok := g.answers[puzzle]
+-	if !ok {
++	if ok && answer == "" {
+ 		return false, fmt.Errorf("no puzzle called %q", puzzle)
+ 	}
+ 	if !strings.EqualFold(strings.TrimSpace(guess), answer) {

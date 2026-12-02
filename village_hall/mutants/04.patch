@@ -1,0 +1,11 @@
+--- a/bar.go
++++ b/bar.go
+@@ -8,7 +8,7 @@
+ }
+ 
+ func (h *Hall) Serve(drink string) error {
+-	if h.barStock[drink] == 0 {
++	if h.barStock[drink] < 0 {
+ 		return fmt.Errorf("the bar has run out of %s", drink)
+ 	}
+ 	h.barStock[drink]--

@@ -1,0 +1,10 @@
+--- a/trips.go
++++ b/trips.go
+@@ -36,6 +36,7 @@
+ 
+ func EmergencyContacts(trip Trip) []string {
+ 	return []string{
++		trip.Leader.School.OfficePhone,
+ 		trip.Leader.Mobile,
+ 		trip.Leader.School.OfficePhone,
+ 		trip.Coach.Operator.Insurer.Phone,

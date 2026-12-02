@@ -1,0 +1,11 @@
+--- a/sale.go
++++ b/sale.go
+@@ -43,7 +43,7 @@
+ 		}
+ 		return cmp.Compare(a, b)
+ 	})
+-	return stalls[:min(n, len(stalls))]
++	return stalls[:min(n, len(stalls)-1)]
+ }
+ 
+ func FormatPence(pence int) string {

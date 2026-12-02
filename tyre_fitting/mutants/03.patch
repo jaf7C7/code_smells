@@ -1,0 +1,11 @@
+--- a/order.go
++++ b/order.go
+@@ -50,7 +50,7 @@
+ 		if t.PricePence <= 0 {
+ 			continue
+ 		}
+-		total += t.PricePence + fittingPence + disposalPence
++		total += t.PricePence + fittingPence
+ 	}
+ 	if total < 0 {
+ 		return 0

@@ -1,0 +1,9 @@
+--- a/hire.go
++++ b/hire.go
+@@ -40,5 +40,5 @@
+ 
+ func clash(a, b Hiring) bool {
+ 	return a.Room == b.Room && a.Day == b.Day &&
+-		a.StartHour < b.StartHour+b.Hours && b.StartHour < a.StartHour+a.Hours
++		a.StartHour <= b.StartHour+b.Hours && b.StartHour < a.StartHour+a.Hours
+ }

@@ -1,0 +1,9 @@
+--- a/admission.go
++++ b/admission.go
+@@ -58,5 +58,5 @@
+ }
+ 
+ func afterLastEntry(t time.Time) bool {
+-	return t.Hour() > lastEntryHour || (t.Hour() == lastEntryHour && t.Minute() > lastEntryMinute)
++	return t.Hour() > lastEntryHour+1 || (t.Hour() == lastEntryHour && t.Minute() > lastEntryMinute)
+ }

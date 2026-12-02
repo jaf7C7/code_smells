@@ -1,0 +1,11 @@
+--- a/hives.go
++++ b/hives.go
+@@ -54,7 +54,7 @@
+ 	for _, h := range hives {
+ 		if Status(h) == "ready to harvest" {
+ 			kg += HoneyKg(h)
+-			ready = append(ready, h.Name)
++			ready = append([]string{h.Name}, ready...)
+ 		}
+ 	}
+ 	return kg, ready

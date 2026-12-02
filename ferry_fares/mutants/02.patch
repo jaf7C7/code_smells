@@ -1,0 +1,11 @@
+--- a/fares.go
++++ b/fares.go
+@@ -31,7 +31,7 @@
+ }
+ 
+ func VehicleFare(c Crossing) int {
+-	fare := vehiclePence + c.Adults*vehicleAdultPence + c.Children*vehicleChildPence
++	fare := c.Adults*vehicleAdultPence + c.Children*vehicleChildPence
+ 	if day := c.Departs.Weekday(); day == time.Saturday || day == time.Sunday {
+ 		fare += fare * weekendSurchargePercent / 100
+ 	}

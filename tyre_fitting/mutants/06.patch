@@ -1,0 +1,9 @@
+--- a/order.go
++++ b/order.go
+@@ -86,5 +86,5 @@
+ 			sizes = append(sizes, t.Size)
+ 		}
+ 	}
+-	return fmt.Sprintf("%s: %s (%d min)", strings.ToUpper(reg), strings.Join(sizes, ", "), o.BayMinutes())
++	return fmt.Sprintf("%s: %s (%d min)", strings.ToUpper(reg), strings.Join(sizes, " "), o.BayMinutes())
+ }

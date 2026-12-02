@@ -1,0 +1,11 @@
+--- a/bill.go
++++ b/bill.go
+@@ -33,7 +33,7 @@
+ 	if !slices.Contains(b.diners, diner) {
+ 		return fmt.Errorf("%s is not at this table", diner)
+ 	}
+-	b.own[diner] += pence
++	b.own[diner] = pence
+ 	return nil
+ }
+ 

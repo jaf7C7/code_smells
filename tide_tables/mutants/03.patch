@@ -1,0 +1,11 @@
+--- a/tides.go
++++ b/tides.go
+@@ -23,7 +23,7 @@
+ 	var r []Win
+ 	s := -1
+ 	for i, x := range h {
+-		if x >= d+c {
++		if x > d+c {
+ 			if s < 0 {
+ 				s = i
+ 			}

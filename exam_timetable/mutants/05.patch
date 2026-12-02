@@ -1,0 +1,11 @@
+--- a/timetable.go
++++ b/timetable.go
+@@ -28,7 +28,7 @@
+ 		sitting.ExtraTimeEnd = sitting.End.Add(duration / extraTimeShare)
+ 	}
+ 	sitting.Notice = fmt.Sprintf("%s %s: %s, %s-%s, invigilator %s",
+-		subject, paper, room, start.Format("15:04"), sitting.End.Format("15:04"), invigilator)
++		subject, paper, room, start.Format("15:04"), sitting.ExtraTimeEnd.Format("15:04"), invigilator)
+ 	if extraTimeCandidates > 0 {
+ 		sitting.Notice += fmt.Sprintf(" (extra time until %s)", sitting.ExtraTimeEnd.Format("15:04"))
+ 	}

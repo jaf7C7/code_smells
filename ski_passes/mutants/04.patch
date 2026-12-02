@@ -1,0 +1,11 @@
+--- a/passes.go
++++ b/passes.go
+@@ -55,7 +55,7 @@
+ 	case Day, Week:
+ 		return []string{"nursery slopes", "main bowl"}
+ 	case Season:
+-		return []string{"nursery slopes", "main bowl", "glacier"}
++		return []string{"nursery slopes", "main bowl"}
+ 	default:
+ 		panic(fmt.Sprintf("unknown pass kind %d", p.Kind))
+ 	}

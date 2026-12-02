@@ -1,0 +1,11 @@
+--- a/plots.go
++++ b/plots.go
+@@ -19,7 +19,7 @@
+ func GiveUp(plot int) {
+ 	delete(Tenants, plot)
+ 	if len(WaitingList) > 0 {
+-		Tenants[plot] = WaitingList[0]
++		Tenants[plot] = WaitingList[len(WaitingList)-1]
+ 		WaitingList = WaitingList[1:]
+ 	}
+ }

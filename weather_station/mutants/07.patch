@@ -1,0 +1,11 @@
+--- a/weather.go
++++ b/weather.go
+@@ -50,7 +50,7 @@
+ func Describe(r Reading) string {
+ 	rain := "dry"
+ 	if r.RainMm > 0 {
+-		rain = fmt.Sprintf("rain %.1fmm", r.RainMm)
++		rain = fmt.Sprintf("rain %.0fmm", r.RainMm)
+ 	}
+ 	return fmt.Sprintf("%.1f°C, force %d, %s", r.TempC, Beaufort(r.WindKph), rain)
+ }

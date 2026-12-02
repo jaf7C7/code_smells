@@ -1,0 +1,11 @@
+--- a/allergens.go
++++ b/allergens.go
+@@ -11,7 +11,7 @@
+ 	"butter":      "milk",
+ 	"cheese":      "milk",
+ 	"egg":         "eggs",
+-	"mayonnaise":  "eggs",
++	"mayonnaise":  "mustard",
+ 	"milk":        "milk",
+ 	"peanut":      "peanuts",
+ 	"prawns":      "crustaceans",

@@ -1,9 +1,10 @@
 # Code Smells: Cheat Sheet
 
-Companion to [`smells.txt`](./smells.txt). Use the **index** to scan quickly. Read the
-**full entries** when you need the detail: each one has a definition, review
-heuristics, legitimate exceptions, smells it's easily confused with, a
-before/after example and the named refactorings that fix it.
+Use the **index** to scan quickly. Read the **full entries** when you need the
+detail: each one has a definition, review heuristics, legitimate exceptions,
+smells it's easily confused with, a before/after example and the named
+refactorings that fix it. The examples are in Python and JavaScript; an
+**In Go** note says how each smell shows up, or is fixed, in Go.
 
 The examples are deliberately generic. None of them uses an exercise's domain,
 so reading this won't spoil an exercise.
@@ -146,6 +147,11 @@ def compound_balance(principal, annual_rate, years):
     return principal * (1 + annual_rate) ** years
 ```
 
+**In Go** Short names are idiomatic in short scopes and for receivers (`r`,
+`buf`, `i`), and the package name is part of every call (`tides.Predict`, not
+`tides.TidesPredict`). The smell is an exported or long-lived name that says
+nothing: `Proc`, `Data`, `Info`, `Mgr`.
+
 **Fixes** Change Function Declaration · Rename Variable · Rename Field
 
 ---
@@ -193,6 +199,9 @@ function points(goalsFor, goalsAgainst) {
 const home = points(m.homeGoals, m.awayGoals);
 const away = points(m.awayGoals, m.homeGoals);
 ```
+
+**In Go** Generics remove copies that differ only in type. Copies that differ
+in a value or a rule want Extract Function as usual.
 
 **Fixes** Extract Function · Slide Statements (to line up near-duplicates first) · Pull Up Method
 
@@ -248,6 +257,9 @@ def cost_for(hours):
 # print_header, hours_hired, print_details: likewise extracted
 ```
 
+**In Go** Explicit error handling makes functions longer without making them
+smell. Count the separable *jobs*, not the `if err != nil` lines.
+
 **Fixes** Extract Function · Replace Temp with Query · Decompose Conditional · Split Loop · Replace Function with Command
 
 ---
@@ -284,6 +296,10 @@ searchFlights(
   { adults: 2, children: 1 },
 );
 ```
+
+**In Go** The usual fix is a struct parameter with useful zero values.
+Functional options suit public APIs with many optional settings; for a handful
+of required values they're overkill.
 
 **Fixes** Introduce Parameter Object · Preserve Whole Object · Replace Parameter with Query · Remove Flag Argument · Combine Functions into Class
 
@@ -323,6 +339,11 @@ def greet(name, language):
     return f"{GREETINGS[language]}, {name}"
 ```
 
+**In Go** Package-level `var`s that functions write to, including maps and
+slices, and `init()` functions that fill them. Constants and never-written
+vars are fine. A mutex makes global state safe to share, not easy to reason
+about.
+
 **Fixes** Encapsulate Variable (first step) · then narrow scope: pass as parameter, move into the owning object
 
 ---
@@ -359,6 +380,12 @@ function moveRight(point, dx) {
   return { ...point, x: point.x + dx };
 }
 ```
+
+**In Go** Slices and maps share their underlying storage, so a function that
+sorts, appends to or edits a slice it was given can change the caller's data
+(and whether `append` reuses the caller's array depends on its capacity).
+Fixes: copy first (`slices.Clone`, `maps.Clone`), return new values, use value
+receivers for small types.
 
 **Fixes** Encapsulate Variable · Split Variable · Separate Query from Modifier · Remove Setting Method · Replace Derived Variable with Query · Change Reference to Value · Combine Functions into Transform
 
@@ -400,6 +427,9 @@ class AsciiBoard:
     def render(self, position): ...
 ```
 
+**In Go** The unit to check is usually the file or the package. `git log
+--stat` shows whether its changes share a reason.
+
 **Fixes** Split Phase · Extract Class · Move Function · Extract Function
 
 ---
@@ -440,6 +470,10 @@ export const SPECIES = {
 };
 ```
 
+**In Go** Typically the same small edit to several `switch` statements or maps
+spread across files. One table (a map of struct values) or one type per
+variant gathers it in one place.
+
 **Fixes** Move Function · Move Field · Combine Functions into Class · Combine Functions into Transform · Split Phase · Inline Function / Inline Class (to gather scattered bits first)
 
 ---
@@ -478,6 +512,9 @@ class PlantBed:
 # Gardener now just calls bed.compost_litres()
 ```
 
+**In Go** A function that takes `*Other` and spends its body on `other.Field`.
+Move it to a method on `Other`.
+
 **Fixes** Move Function · Extract Function (then move only the envious part)
 
 ---
@@ -515,6 +552,9 @@ class Colour {
   brightness() { /* … */ }
 }
 ```
+
+**In Go** A small struct type is cheap to introduce, can carry methods, and
+(if its fields allow) compares with `==`.
 
 **Fixes** Extract Class · Introduce Parameter Object · Preserve Whole Object
 
@@ -564,6 +604,10 @@ class Version:
 
 # is_newer is now just: new > old
 ```
+
+**In Go** Defined types are cheap: `type Pence int64`, or a struct with a
+`Parse` constructor and a `String()` method. A defined type over a primitive
+also stops two units being mixed without an explicit conversion.
 
 **Fixes** Replace Primitive with Object · Replace Type Code with Subclasses · Replace Conditional with Polymorphism · Extract Class · Introduce Parameter Object
 
@@ -617,6 +661,10 @@ class Square {
 ```
 (In functional code, a single dispatch table keyed by `kind` is an equally valid fix.)
 
+**In Go** Both value switches (`switch kind` on a string or `iota` constant)
+and type switches (`switch v := x.(type)`) count. Fixes: an interface with one
+type per variant, or one table mapping each kind to its values.
+
 **Fixes** Replace Conditional with Polymorphism · Replace Type Code with Subclasses
 
 ---
@@ -652,7 +700,16 @@ for p in people:
 names = [p.name.upper() for p in people if p.city == "Leeds"]
 ```
 
-**Fixes** Replace Loop with Pipeline · Split Loop
+**In Go** Idiomatic Go uses explicit `for` loops, and the standard library
+deliberately has no `Map` or `Filter`, so a pipeline is usually not the fix.
+The Go form of this smell is a hand-written loop that re-implements a named
+standard-library operation: searching (`slices.Index`, `slices.IndexFunc`,
+`slices.ContainsFunc`), sorting (`slices.Sort`, `slices.SortFunc`), minimum
+and maximum (`slices.Max`, `slices.MaxFunc`), sorted map keys
+(`slices.Sorted(maps.Keys(m))`). The fix is Substitute Algorithm: call the
+function whose name states the intent.
+
+**Fixes** Replace Loop with Pipeline · Split Loop · Substitute Algorithm (in Go: call the standard-library function)
 
 ---
 
@@ -687,6 +744,10 @@ const area = new AreaCalculator().rectangle(width, height);
 // After
 const area = width * height;
 ```
+
+**In Go** A struct with no fields and one method (write a function), a
+one-method interface with one implementation that nothing substitutes, or a
+package holding one tiny function.
 
 **Fixes** Inline Function · Inline Class · Collapse Hierarchy
 
@@ -726,6 +787,11 @@ class DiskThumbnailStore:
     def save(self, image):
         image.write(self.path_for(image))
 ```
+
+**In Go** An interface declared next to its only implementation (Go interfaces
+belong with the code that consumes them, and can be added later without
+touching the implementation), type parameters only ever instantiated with one
+type, and options nobody sets.
 
 **Fixes** Collapse Hierarchy · Inline Function · Inline Class · Change Function Declaration (drop unused params) · Remove Dead Code
 
@@ -773,6 +839,10 @@ class SpellChecker {
 }
 ```
 
+**In Go** Struct fields set at the start of one method and read by its
+helpers. Zero values make it quiet: an unset or stale field reads as `0` or
+`""` instead of failing.
+
 **Fixes** Extract Class · Replace Function with Command · Move Function · Introduce Special Case (for the "not set" branch)
 
 ---
@@ -810,6 +880,9 @@ class Appointment:
 
 phone = appointment.escalation_contact().phone
 ```
+
+**In Go** Chains of exported fields (`a.B.C.D`) couple a client to the path
+just like method chains, and any `nil` link panics.
 
 **Fixes** Hide Delegate · Extract Function (the code that uses the chain) · Move Function (push it down the chain)
 
@@ -851,6 +924,10 @@ class Driver {
 }
 // clients: driver.car.mileage
 ```
+
+**In Go** Struct embedding promotes the inner type's methods, which removes
+the forwarders. Use it only when the outer type really is the inner one plus
+extras; otherwise let clients hold the delegate.
 
 **Fixes** Remove Middle Man · Inline Function · Replace Superclass with Delegate · Replace Subclass with Delegate
 
@@ -898,6 +975,11 @@ class Transfer:
         src.withdraw(amount)
         dst.deposit(amount)
 ```
+
+**In Go** Privacy is per package, not per type, so any code in a package can
+read and write another type's unexported fields. The compiler won't stop two
+types in one package trading internals; the fix is the same as elsewhere:
+methods on the type that owns the state.
 
 **Fixes** Move Function · Move Field · Hide Delegate · Replace Subclass with Delegate · Replace Superclass with Delegate
 
@@ -955,6 +1037,9 @@ class Player:
     inventory: Inventory
 ```
 
+**In Go** A struct with many fields and methods, often spread over several
+files in the package, so its size is easy to miss. Grep for the receiver type.
+
 **Fixes** Extract Class · Extract Superclass · Replace Type Code with Subclasses
 
 ---
@@ -992,6 +1077,10 @@ class ConsoleLogger { log(level, text) { /* … */ } }
 
 logger.log(level, text);
 ```
+
+**In Go** Interfaces are satisfied implicitly, so once two types share method
+names and signatures, one small interface where they're used lets clients drop
+their type switch.
 
 **Fixes** Change Function Declaration · Move Function (until the protocols match) · Extract Superclass (if they now share code)
 
@@ -1039,6 +1128,11 @@ class Flight:
         return (self.arrives - self.departs).total_seconds() / 60
 ```
 
+**In Go** A plain struct with exported fields is normal Go and fine as a DTO
+or result. It smells when clients elsewhere keep computing the same things
+from its fields. `GetX`/`SetX` methods are a hint too: Go style is to export
+the field, or to name the getter `X()`.
+
 **Fixes** Encapsulate Record · Remove Setting Method · Move Function · Extract Function
 
 ---
@@ -1080,6 +1174,13 @@ class FlyingBird extends Bird { fly() { /* … */ } }
 class Penguin extends Bird {}
 ```
 
+**In Go** There is no inheritance, but embedding sets the same trap: the outer
+type gets every promoted method, and to satisfy an interface it ends up
+shadowing some of them with methods that panic, do nothing or return an
+"unsupported" error. Fixes: hold the inner type as a named field and expose
+only what's wanted, or split the interface so each type implements only what
+it supports.
+
 **Fixes** Push Down Method · Push Down Field · Replace Subclass with Delegate · Replace Superclass with Delegate
 
 ---
@@ -1115,6 +1216,10 @@ if p.age >= 18 and p.is_citizen and p.registered_at is not None:
 if person.can_vote():
     ...
 ```
+
+**In Go** Doc comments on exported identifiers are API documentation and
+expected. The smell is comments explaining *what* inside function bodies, or
+doc comments that exist only to translate a bad name.
 
 **Fixes** Extract Function · Change Function Declaration · Introduce Assertion
 
@@ -1159,6 +1264,11 @@ function brewSeconds(tea) {
   return 300;
 }
 ```
+
+**In Go** The compiler rejects unused imports and local variables, so dead Go
+code is unused functions, constants, package-level variables, struct fields
+and parameters, unreachable branches and commented-out blocks. `staticcheck`
+and `golang.org/x/tools/cmd/deadcode` find most of it.
 
 **Fixes** Remove Dead Code. Version control remembers it if you ever need it back.
 
@@ -1212,6 +1322,10 @@ function canEdit(user, doc) {
 }
 ```
 
+**In Go** Go style is already "line of sight": handle errors and edge cases
+with early returns and keep the happy path unindented. An `else` after a
+`return` is a hint.
+
 **Fixes** Replace Nested Conditional with Guard Clauses · Consolidate Conditional Expression · Decompose Conditional · Extract Function (for the body that's left)
 
 ---
@@ -1259,6 +1373,11 @@ def send_welcome(signup):
     mailer.send(signup.email, WELCOME)
 ```
 
+**In Go** `nil` checks on pointers a constructor guaranteed, emptiness checks
+repeated after validation, and re-validating a value whose type already
+enforces the rule. If a value can't be `nil`, a `nil` dereference that panics
+loudly is better than a quiet default.
+
 **Fixes** Remove the redundant guards · Validate once at the boundary (parse, don't validate) · Introduce Assertion, when a check documents a real invariant · Move validation into the type's constructor
 
 ---
@@ -1302,6 +1421,9 @@ def sortable_name(person):
 sortable_name(p)
 ```
 
+**In Go** `Render(m, true)` says nothing at the call site. Split it into two
+functions or methods; a named bool type only moves the problem.
+
 **Fixes** Remove Flag Argument · Replace Conditional with Polymorphism (when the flag is really a type)
 
 ---
@@ -1344,6 +1466,13 @@ class WeatherClient:
         return self.http.get(f"{WEATHER_URL}/{city}", params={"key": self.api_key}).json()
 ```
 
+**In Go** `time.Now()`, `os.Getenv`, `math/rand`, `http.DefaultClient` or a
+package-level client reached from business logic. A package-level `var now =
+time.Now` that tests overwrite (often from `export_test.go`) makes the code
+testable, like fake timers, but the dependency is still hidden: the signatures
+still lie. Fixes: pass the value (`now time.Time`), or give the struct a field
+such as `now func() time.Time` or a small interface, set by its constructor.
+
 **Fixes** Parameterize Function (pass the value, e.g. `now`) · Parameterize Constructor (Feathers; inject a clock, client or config) · Move the lookup to the edge of the program
 
 ---
@@ -1384,6 +1513,11 @@ class Compiler:
         types = self.type_check(ast)
         return self.emit(ast, types)
 ```
+
+**In Go** An `Init()` or `Load()` method that must run before the others, or a
+struct that isn't usable without a setup call. Fixes: a `NewX(...)`
+constructor that returns a ready value (and an error), passing results between
+steps, and `defer` for open/close pairs.
 
 **Fixes** Pass results explicitly (bucket brigade) · Split Phase · Builder or constructor that returns a ready-to-use object · Context manager for open/close pairs
 
@@ -1427,6 +1561,9 @@ def record_failed_login(account, now):
     if account.failures >= MAX_FAILED_LOGINS:
         account.locked_until = now + LOCKOUT
 ```
+
+**In Go** Use named `const`s, typed where the unit matters. `time.Duration`
+constants name their unit for free (`const lockout = 15 * time.Minute`).
 
 **Fixes** Replace Magic Literal · Introduce Parameter Object (when a group of constants varies together, e.g. per plan or per region)
 
@@ -1472,6 +1609,11 @@ class Inbox:
             m.read = True
 ```
 
+**In Go** A method named like a query (`IsX`, `HasX`, `Count`, a getter) on a
+pointer receiver that writes to its struct. A value receiver can't change the
+caller's struct, which makes it a useful default for genuine queries (though
+maps and slices in its fields can still be changed).
+
 **Fixes** Separate Query from Modifier · Change Function Declaration (if the operation really is one command, name it as one)
 
 ---
@@ -1514,6 +1656,13 @@ async function deleteAvatar(userId) {
   }
 }
 ```
+
+**In Go** Errors are values, so the smell is a dropped `error`: `_ = f()`, an
+ignored error result, `if err != nil { return nil }` or `continue`, or
+`log.Println(err)` followed by carrying on with a zero value. Fixes: return
+it, wrapped with context (`fmt.Errorf("...: %w", err)`), and handle specific
+errors with `errors.Is` / `errors.As`. The `errcheck` linter finds ignored
+errors.
 
 **Fixes** Let it propagate (often you can just delete the `try`) · Catch the narrowest type · Wrap in a domain exception that keeps the `cause` · Handle with a real recovery
 
@@ -1561,6 +1710,12 @@ function makeUi(theme) {
 ```
 (In React the usual fix is Context or composition; in backends, dependency injection.)
 
+**In Go** `context.Context` as the first parameter of every function on a call
+path is the sanctioned exception: it's meant to travel. Hiding ordinary values
+in a context to avoid passing them is a [Hidden
+Dependency](#hidden-dependency), not a fix. Otherwise, the usual cure is a
+struct that holds the value, with methods instead of free functions.
+
 **Fixes** Combine Functions into Class (or a closure) · Pass what the bottom needs, built once at the top · Context / dependency injection
 
 ---
@@ -1600,6 +1755,10 @@ def test_passengers_over_65_get_20_percent_off():
     booking = a_booking(passenger=a_passenger(age=70), base_fare=120.00)
     assert booking.fare() == 120.00 * 0.8
 ```
+
+**In Go** Large struct literals with every field filled in, and `if got !=
+1735` with no visible derivation. Helper functions that take `t *testing.T`
+and call `t.Helper()`, plus descriptive `t.Run` names, fix most of it.
 
 **Fixes** Creation Method / Test Data Builder (Meszaros) · Intention-revealing test names · Derived Value in the assertion · Custom Assertion · Fresh Fixture built in the test (instead of a General Fixture)
 
@@ -1641,6 +1800,10 @@ test("users who logged in within 30 days are active", () => {
   expect(active.map((u) => u.name)).toEqual(["ann"]);
 });
 ```
+
+**In Go** Files under `testdata/` are the usual guest. Golden files holding
+the expected output are the accepted exception; input files whose contents
+decide the expected values are not.
 
 **Fixes** Inline Resource · Set up the external resource inside the test · Creation Method (Meszaros)
 
@@ -1685,6 +1848,10 @@ def test_pop_returns_items_in_lifo_order(): ...
 def test_pop_on_empty_stack_raises(): ...
 ```
 
+**In Go** Split into separate `TestXxx` functions or `t.Run` subtests, one
+behaviour each. Note that `t.Fatal` stops at the first failure and hides the
+rest, while `t.Error` carries on.
+
 **Fixes** Split into Single-Condition Tests (Meszaros) · Extract shared setup into a fixture or helper
 
 ---
@@ -1728,6 +1895,11 @@ test("parses URL", () => {
 });
 ```
 
+**In Go** There's no assertion library by default, so the failure message is
+whatever you write: `t.Error("wrong")` tells you nothing. The Go convention is
+`t.Errorf("F(%v) = %v, want %v", in, got, want)`. For structs, compare whole
+values with `==` or `reflect.DeepEqual`.
+
 **Fixes** Compare whole objects (Expected Object) · Custom Assertion · Assertion Message · Split the test (if it's also an Eager Test)
 
 ---
@@ -1768,6 +1940,13 @@ def test_creating_an_admin_enables_2fa():
 def test_2fa_by_role(role, expected):
     assert api.create_user(role=role).has_2fa is expected
 ```
+
+**In Go** `if got != want { t.Errorf(...) }` *is* Go's assertion idiom, not
+this smell, and a loop over a table of cases with `t.Run` is Go's
+parameterised test. The smell is logic that decides *what to expect* (expected
+values computed in the test, an `if` choosing which check runs) or that can
+skip checking (`if err == nil { ... }` with no else, a loop over a result that
+may be empty).
 
 **Fixes** Parameterized Test · Guard Assertion · Custom Assertion · Fresh Fixture with known data
 
@@ -1810,6 +1989,10 @@ def test_get_returns_stored_user():
     assert UserService(db).get(7) == User(7, "Ann")
 ```
 
+**In Go** Comparing exact `err.Error()` strings instead of using `errors.Is` /
+`errors.As`, comparing a whole formatted output when the test is about one
+value in it, and hand-written fakes that record and check every call in order.
+
 **Fixes** Test through the public interface · Fakes/stubs over strict mocks (assert outcomes, not interactions) · Creation Methods to absorb constructor churn · Assert only what the test is about
 
 ---
@@ -1848,6 +2031,12 @@ def test_publish_uses_current_date_from_clock():
     post.publish()
     assert post.published_on == date(2026, 3, 1)
 ```
+
+**In Go** Map iteration order is deliberately randomised, so a test that
+depends on the order of a `range` over a map passes or fails by chance. Also
+look for package-level state shared by `t.Parallel()` tests, `time.Now()`, and
+goroutines synchronised with `time.Sleep`. `go test -count=1` bypasses the
+test cache, and `-count=20 -shuffle=on -race` shakes flakiness out.
 
 **Fixes** Inject clock / random seed · Fresh Fixture per test · Clean up resources (teardown) · Remove shared mutable state · Replace network/IO with test doubles
 
@@ -1895,6 +2084,10 @@ test("searches once after typing stops", () => {
 });
 ```
 
+**In Go** `time.Sleep` in tests, or real timeouts and backoff delays inside
+the code under test. Inject the delay or a clock; from Go 1.25,
+`testing/synctest` runs time-based code on a fake clock.
+
 **Fixes** Fake clock/timers · Test doubles or in-memory fakes for IO · Shared *immutable* fixture for expensive setup · Push tests down the pyramid
 
 ---
@@ -1938,6 +2131,11 @@ class Translator:
 # test:
 translator = Translator(http=FakeHttp({"text": "bonjour"}))
 ```
+
+**In Go** `if testing.Testing()`, exported `SetXForTest` functions, and
+`skipX bool` fields only tests set. A constructor parameter is the seam; for
+test-only access to internals, an `export_test.go` file (compiled only with
+the tests) keeps it out of the production build.
 
 **Fixes** Dependency Injection · Test Double (stub/fake) supplied by the test · Test-Specific Subclass (Meszaros) · Delete test-only branches and hooks
 
@@ -1996,6 +2194,10 @@ test("refuses items past the limit", () => {
 });
 ```
 
+**In Go** The idiomatic fix is often a table-driven test: one loop over a
+slice of cases, each run with `t.Run`. Shared setup goes in helpers that take
+`t *testing.T` and call `t.Helper()`.
+
 **Fixes** Creation Method (Meszaros) · Fresh Fixture in `beforeEach` / a pytest fixture · Parameterized Test · Custom Assertion · Test Utility Method
 
 ---
@@ -2034,5 +2236,8 @@ test("formats a date for the UK", () => {
   expect(formatDate(new Date(Date.UTC(2026, 2, 7)), "en-GB")).toBe("07/03/2026");
 });
 ```
+
+**In Go** A test that only checks `err == nil`, `len(got) > 0` or `got !=
+nil`, or that calls the function and checks nothing at all.
 
 **Fixes** Assert the exact expected value (Meszaros: Derived Value, Expected Object) · Run a mutation tester to find the liars · Delete the test if no one can say what it should check

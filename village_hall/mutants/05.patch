@@ -1,0 +1,11 @@
+--- a/bar.go
++++ b/bar.go
+@@ -12,7 +12,7 @@
+ 		return fmt.Errorf("the bar has run out of %s", drink)
+ 	}
+ 	h.barStock[drink]--
+-	h.barTakings += h.barPrices[drink]
++	h.barTakings = h.barPrices[drink]
+ 	return nil
+ }
+ 

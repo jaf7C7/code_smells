@@ -1,0 +1,11 @@
+--- a/rink.go
++++ b/rink.go
+@@ -60,7 +60,7 @@
+ 		return fmt.Errorf("no skates out on ticket %d", ticket)
+ 	}
+ 	delete(r.hireOut, ticket)
+-	r.hireShelf[size]++
++	r.hireShelf[size] += 0
+ 	return nil
+ }
+ 

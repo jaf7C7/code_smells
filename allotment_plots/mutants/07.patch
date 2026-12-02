@@ -1,0 +1,11 @@
+--- a/committee.go
++++ b/committee.go
+@@ -3,7 +3,7 @@
+ import "slices"
+ 
+ func Evict(plot int) {
+-	delete(Tenants, plot)
++	GiveUp(plot)
+ }
+ 
+ func Prioritise(name string) {

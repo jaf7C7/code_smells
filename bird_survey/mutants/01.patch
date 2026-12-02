@@ -1,0 +1,11 @@
+--- a/survey.go
++++ b/survey.go
+@@ -32,7 +32,7 @@
+ 		if err != nil {
+ 			continue
+ 		}
+-		count, _ := strconv.Atoi(fields[2])
++		count, _ := strconv.Atoi(fields[0])
+ 		sightings = append(sightings, Sighting{Date: date, Species: fields[1], Count: count})
+ 	}
+ 	return sightings, nil

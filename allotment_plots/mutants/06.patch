@@ -1,0 +1,11 @@
+--- a/reports.go
++++ b/reports.go
+@@ -5,7 +5,7 @@
+ func FreePlots() []int {
+ 	var free []int
+ 	for plot := 1; plot <= PlotCount; plot++ {
+-		if _, taken := Tenants[plot]; !taken {
++		if _, taken := Tenants[plot]; taken {
+ 			free = append(free, plot)
+ 		}
+ 	}

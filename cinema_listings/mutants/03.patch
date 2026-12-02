@@ -1,0 +1,11 @@
+--- a/listings.go
++++ b/listings.go
+@@ -10,7 +10,7 @@
+ }
+ 
+ func (d Delay) After(t time.Time) time.Time {
+-	return t.Add(time.Duration(d.minutes) * time.Minute)
++	return t.Add(time.Duration(d.minutes) * time.Second)
+ }
+ 
+ var (

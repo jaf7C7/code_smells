@@ -1,0 +1,11 @@
+--- a/admission.go
++++ b/admission.go
+@@ -32,7 +32,7 @@
+ func Admit(v Visit) Decision {
+ 	if v.Arrival.Weekday() != time.Monday {
+ 		if !afterLastEntry(v.Arrival) {
+-			if v.Age >= minUnaccompaniedAge || v.WithAdult {
++			if v.Age >= minUnaccompaniedAge || v.WithAdult || v.Member {
+ 				if v.Member {
+ 					return Decision{Admitted: true}
+ 				} else {

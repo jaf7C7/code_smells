@@ -1,0 +1,11 @@
+--- a/mortgage.go
++++ b/mortgage.go
+@@ -24,7 +24,7 @@
+ }
+ 
+ func (m Mortgage) MonthlyPayment() (int64, error) {
+-	if m.Principal <= 0 || m.Years <= 0 {
++	if m.Principal <= 0 || m.Years < 0 {
+ 		return 0, errors.New("a mortgage needs a positive amount and term")
+ 	}
+ 	months := int64(m.Years * monthsPerYear)

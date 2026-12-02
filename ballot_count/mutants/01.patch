@@ -1,0 +1,11 @@
+--- a/count.go
++++ b/count.go
+@@ -30,7 +30,7 @@
+ 	if _, ok := c.votes[candidate]; !ok {
+ 		return fmt.Errorf("%s is not standing", candidate)
+ 	}
+-	c.votes[candidate]++
++	c.votes[candidate] = 1
+ 	return nil
+ }
+ 

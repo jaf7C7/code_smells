@@ -1,0 +1,11 @@
+--- a/game.go
++++ b/game.go
+@@ -46,7 +46,7 @@
+ 	if g.hintsLeft == 0 {
+ 		return ErrNoHintsLeft
+ 	}
+-	g.hintsLeft--
++	g.hintsLeft -= 2
+ 	g.hintsUsed++
+ 	return nil
+ }

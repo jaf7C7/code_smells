@@ -1,0 +1,11 @@
+--- a/bill.go
++++ b/bill.go
+@@ -42,7 +42,7 @@
+ 	shares := map[string]int{}
+ 	for i, diner := range b.diners {
+ 		share := each + b.own[diner]
+-		if i < leftover {
++		if i <= leftover {
+ 			share++
+ 		}
+ 		shares[diner] = b.withService(share)

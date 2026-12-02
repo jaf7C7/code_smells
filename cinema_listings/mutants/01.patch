@@ -1,0 +1,11 @@
+--- a/listings.go
++++ b/listings.go
+@@ -14,7 +14,7 @@
+ }
+ 
+ var (
+-	adverts  = Delay{minutes: 20}
++	adverts  = Delay{minutes: 25}
+ 	cleaning = Delay{minutes: 15}
+ )
+ 

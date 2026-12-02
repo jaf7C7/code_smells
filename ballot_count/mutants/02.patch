@@ -1,0 +1,11 @@
+--- a/count.go
++++ b/count.go
+@@ -65,7 +65,7 @@
+ 		results = append(results, Result{Candidate: name, Votes: n, Share: share})
+ 	}
+ 	slices.SortFunc(results, func(a, b Result) int {
+-		if c := cmp.Compare(b.Votes, a.Votes); c != 0 {
++		if c := cmp.Compare(a.Votes, b.Votes); c != 0 {
+ 			return c
+ 		}
+ 		return cmp.Compare(a.Candidate, b.Candidate)

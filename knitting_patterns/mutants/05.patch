@@ -1,0 +1,11 @@
+--- a/pattern.go
++++ b/pattern.go
+@@ -16,7 +16,7 @@
+ 	return &Expander{glossary: map[string]string{
+ 		"k":   "knit",
+ 		"p":   "purl",
+-		"yo":  "yarn over",
++		"yo":  "yarn",
+ 		"sl":  "slip",
+ 		"k2t": "knit two together",
+ 	}}

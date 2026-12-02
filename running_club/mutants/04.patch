@@ -1,0 +1,11 @@
+--- a/races.go
++++ b/races.go
+@@ -6,7 +6,7 @@
+ )
+ 
+ func Enter(m *Member, race Race, today time.Time) error {
+-	if m.PaidUntil.Before(today) {
++	if m.PaidUntil.Before(today.AddDate(0, 0, -1)) {
+ 		return fmt.Errorf("%s's membership lapsed on %s", m.Name, m.PaidUntil.Format(time.DateOnly))
+ 	}
+ 	m.Races = append(m.Races, race)

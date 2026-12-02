@@ -1,0 +1,11 @@
+--- a/allergens.go
++++ b/allergens.go
+@@ -56,7 +56,7 @@
+ func SafeFor(dishes []Dish, allergen string) []string {
+ 	var names []string
+ 	for _, d := range dishes {
+-		if !slices.Contains(Allergens(d), allergen) {
++		if slices.Contains(Allergens(d), allergen) {
+ 			names = append(names, d.Name)
+ 		}
+ 	}

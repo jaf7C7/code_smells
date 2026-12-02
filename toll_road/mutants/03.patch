@@ -1,0 +1,11 @@
+--- a/tolls.go
++++ b/tolls.go
+@@ -36,7 +36,7 @@
+ 		pence += pence * t.PeakExtraPct / 100
+ 	}
+ 	if c.Electric {
+-		pence /= 2
++		pence -= 2
+ 	}
+ 	return pence
+ }

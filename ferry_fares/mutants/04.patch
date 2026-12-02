@@ -1,0 +1,11 @@
+--- a/fares.go
++++ b/fares.go
+@@ -35,7 +35,7 @@
+ 	if day := c.Departs.Weekday(); day == time.Saturday || day == time.Sunday {
+ 		fare += fare * weekendSurchargePercent / 100
+ 	}
+-	if c.Adults+c.Children >= groupSize {
++	if c.Adults+c.Children > groupSize {
+ 		fare -= fare * groupDiscountPercent / 100
+ 	}
+ 	return fare

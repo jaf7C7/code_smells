@@ -1,0 +1,11 @@
+--- a/weather.go
++++ b/weather.go
+@@ -43,7 +43,7 @@
+ 			s.WetHours++
+ 		}
+ 	}
+-	s.MeanTempC = math.Round(total/float64(len(readings))*10) / 10
++	s.MeanTempC = math.Floor(total/float64(len(readings))*10) / 10
+ 	return s
+ }
+ 

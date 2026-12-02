@@ -1,0 +1,11 @@
+--- a/results.go
++++ b/results.go
+@@ -11,7 +11,7 @@
+ 
+ func FindByBib(runners []Runner, bib int) (Runner, bool) {
+ 	for i := 0; i < len(runners); i++ {
+-		if runners[i].Bib == bib {
++		if runners[i].Bib >= bib {
+ 			return runners[i], true
+ 		}
+ 	}

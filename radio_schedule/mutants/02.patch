@@ -1,0 +1,11 @@
+--- a/schedule.go
++++ b/schedule.go
+@@ -15,7 +15,7 @@
+ }
+ 
+ func formatTime(hour, minute int) string {
+-	return fmt.Sprintf("%02d:%02d", hour, minute)
++	return fmt.Sprintf("%d:%02d", hour, minute)
+ }
+ 
+ func (s Show) Length() int {

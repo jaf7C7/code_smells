@@ -1,0 +1,11 @@
+--- a/campsite.go
++++ b/campsite.go
+@@ -51,7 +51,7 @@
+ 	if _, taken := c.bookings[b.Pitch]; taken {
+ 		return fmt.Errorf("pitch %d: %w", b.Pitch, ErrPitchTaken)
+ 	}
+-	c.bookings[b.Pitch] = b
++	c.bookings[b.Pitch+1] = b
+ 	return nil
+ }
+ 

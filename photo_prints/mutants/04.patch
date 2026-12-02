@@ -1,0 +1,11 @@
+--- a/prints.go
++++ b/prints.go
+@@ -61,7 +61,7 @@
+ 		if err != nil {
+ 			return 0, fmt.Errorf("order for %s: %w", order.Customer, err)
+ 		}
+-		total += receipt.Pence
++		total = receipt.Pence
+ 	}
+ 	return total, nil
+ }

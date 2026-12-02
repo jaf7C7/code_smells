@@ -1,0 +1,11 @@
+--- a/reminder.go
++++ b/reminder.go
+@@ -28,7 +28,7 @@
+ 	if a.Patient.Mobile == "" {
+ 		return "", fmt.Errorf("reminder for %s: %w", a.Patient.Name, ErrNoMobile)
+ 	}
+-	if a.At.Before(now) {
++	if a.At.After(now) {
+ 		return "", fmt.Errorf("reminder for %s at %s: %w", a.Patient.Name, a.At.Format("2 Jan 15:04"), ErrInPast)
+ 	}
+ 

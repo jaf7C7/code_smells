@@ -1,0 +1,9 @@
+--- a/rink.go
++++ b/rink.go
+@@ -102,5 +102,5 @@
+ }
+ 
+ func (r *Rink) ResurfaceDue(now time.Time) bool {
+-	return now.Sub(r.iceLastResurfaced) >= resurfaceInterval
++	return now.Sub(r.iceLastResurfaced) > resurfaceInterval
+ }

@@ -1,0 +1,11 @@
+--- a/prints.go
++++ b/prints.go
+@@ -4,7 +4,7 @@
+ 
+ var pricePence = map[string]int{
+ 	"6x4":  15,
+-	"7x5":  40,
++	"7x5":  45,
+ 	"10x8": 150,
+ }
+ 

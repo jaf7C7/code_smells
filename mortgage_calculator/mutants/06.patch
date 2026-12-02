@@ -1,0 +1,11 @@
+--- a/mortgage.go
++++ b/mortgage.go
+@@ -30,7 +30,7 @@
+ 	months := int64(m.Years * monthsPerYear)
+ 	rate := m.monthlyRate()
+ 	if rate == 0 {
+-		return (m.Principal + months - 1) / months, nil
++		return (m.Principal + months) / months, nil
+ 	}
+ 	payment := float64(m.Principal) * rate / (1 - math.Pow(1+rate, -float64(months)))
+ 	return int64(math.Ceil(payment)), nil

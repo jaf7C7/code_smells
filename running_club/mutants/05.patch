@@ -1,0 +1,11 @@
+--- a/races.go
++++ b/races.go
+@@ -19,7 +19,7 @@
+ 	}
+ 	best := time.Duration(float64(m.Races[0].Time) / m.Races[0].Km)
+ 	for _, r := range m.Races[1:] {
+-		best = min(best, time.Duration(float64(r.Time)/r.Km))
++		best = max(best, time.Duration(float64(r.Time)/r.Km))
+ 	}
+ 	return best, true
+ }

@@ -1,0 +1,11 @@
+--- a/results.go
++++ b/results.go
+@@ -22,7 +22,7 @@
+ 	ranked := make([]Runner, len(runners))
+ 	copy(ranked, runners)
+ 	for i := 1; i < len(ranked); i++ {
+-		for j := i; j > 0 && ranked[j].Time < ranked[j-1].Time; j-- {
++		for j := i; j > 0 && ranked[j].Time <= ranked[j-1].Time; j-- {
+ 			ranked[j], ranked[j-1] = ranked[j-1], ranked[j]
+ 		}
+ 	}

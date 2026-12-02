@@ -1,0 +1,11 @@
+--- a/tolls.go
++++ b/tolls.go
+@@ -33,7 +33,7 @@
+ 	}
+ 	pence := t.Base[c.Class]
+ 	if h := c.At.Hour(); h >= t.PeakStartHour && h < t.PeakEndHour {
+-		pence += pence * t.PeakExtraPct / 100
++		pence += pence * t.PeakExtraPct / 10
+ 	}
+ 	if c.Electric {
+ 		pence /= 2

@@ -1,0 +1,11 @@
+--- a/pattern.go
++++ b/pattern.go
+@@ -37,7 +37,7 @@
+ 	abbreviation := step
+ 	repeats := 1
+ 	if i := strings.LastIndexAny(step, "abcdefghijklmnopqrstuvwxyz"); i+1 < len(step) {
+-		abbreviation = step[:i+1]
++		abbreviation = step[:i]
+ 		n, err := strconv.Atoi(step[i+1:])
+ 		if err != nil {
+ 			return fmt.Errorf("%q: bad repeat count in %q", e.instruction, step)

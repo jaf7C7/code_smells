@@ -1,0 +1,11 @@
+--- a/readers.go
++++ b/readers.go
+@@ -10,7 +10,7 @@
+ }
+ 
+ func (c *ChipAndPin) Charge(pence int) bool {
+-	if pence <= 0 {
++	if pence < 0 {
+ 		return false
+ 	}
+ 	c.charged = append(c.charged, pence)

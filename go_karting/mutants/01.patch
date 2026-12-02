@@ -1,0 +1,11 @@
+--- a/session.go
++++ b/session.go
+@@ -19,7 +19,7 @@
+ 
+ func NewSession(laps []Lap) *Session {
+ 	s := &Session{laps: laps}
+-	for _, lap := range laps {
++	for _, lap := range laps[1:] {
+ 		s.total += lap.Time
+ 	}
+ 	return s

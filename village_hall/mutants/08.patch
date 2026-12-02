@@ -1,0 +1,11 @@
+--- a/repairs.go
++++ b/repairs.go
+@@ -17,7 +17,7 @@
+ 	if ticket < 1 || ticket > len(h.repairs) {
+ 		return fmt.Errorf("no repair ticket %d", ticket)
+ 	}
+-	h.repairs[ticket-1].Done = true
++	h.repairs[ticket%len(h.repairs)].Done = true
+ 	return nil
+ }
+ 

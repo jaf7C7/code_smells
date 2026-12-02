@@ -1,0 +1,11 @@
+--- a/reminder.go
++++ b/reminder.go
+@@ -25,7 +25,7 @@
+ }
+ 
+ func Text(a Appointment, now time.Time) (string, error) {
+-	if a.Patient.Mobile == "" {
++	if a.Patient.Mobile == " " {
+ 		return "", fmt.Errorf("reminder for %s: %w", a.Patient.Name, ErrNoMobile)
+ 	}
+ 	if a.At.Before(now) {

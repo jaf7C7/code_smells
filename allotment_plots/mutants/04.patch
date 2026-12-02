@@ -1,0 +1,9 @@
+--- a/committee.go
++++ b/committee.go
+@@ -8,5 +8,5 @@
+ 
+ func Prioritise(name string) {
+ 	WaitingList = slices.DeleteFunc(WaitingList, func(waiting string) bool { return waiting == name })
+-	WaitingList = append([]string{name}, WaitingList...)
++	WaitingList = append(WaitingList, name)
+ }

@@ -1,0 +1,11 @@
+--- a/rooms.go
++++ b/rooms.go
+@@ -9,7 +9,7 @@
+ 	for _, a := range appliances {
+ 		err := a.SetBrightness(percent)
+ 		if errors.Is(err, ErrNotSupported) {
+-			continue
++			return err
+ 		}
+ 		if err != nil {
+ 			return err

@@ -1,0 +1,11 @@
+--- a/confirmation.go
++++ b/confirmation.go
+@@ -24,7 +24,7 @@
+ 	lines := []string{fmt.Sprintf("Booking %s for %s", b.Ref, b.Guest)}
+ 	for _, stay := range b.Stays {
+ 		if stay.Cancelled {
+-			continue
++			break
+ 		}
+ 		lines = append(lines, stayLine(stay, loc))
+ 	}

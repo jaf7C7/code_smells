@@ -1,0 +1,11 @@
+--- a/league.go
++++ b/league.go
+@@ -18,7 +18,7 @@
+ 	// of them, if there are fewer)
+ 	recent := games
+ 	if len(recent) > gamesAveraged {
+-		recent = recent[len(recent)-gamesAveraged:]
++		recent = recent[:gamesAveraged]
+ 	}
+ 
+ 	// bowlers who haven't played enough games yet don't get a handicap

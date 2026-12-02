@@ -1,0 +1,11 @@
+--- a/count.go
++++ b/count.go
+@@ -68,7 +68,7 @@
+ 		if c := cmp.Compare(b.Votes, a.Votes); c != 0 {
+ 			return c
+ 		}
+-		return cmp.Compare(a.Candidate, b.Candidate)
++		return cmp.Compare(b.Candidate, a.Candidate)
+ 	})
+ 	return results
+ }

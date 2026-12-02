@@ -1,0 +1,11 @@
+--- a/claims.go
++++ b/claims.go
+@@ -39,7 +39,7 @@
+ 			claim.Date.Format(time.DateOnly), coverStarts.Format(time.DateOnly))
+ 	}
+ 	coverEnds := policy.Starts.AddDate(1, 0, 0)
+-	if !claim.Date.Before(coverEnds) {
++	if claim.Date.After(coverEnds) {
+ 		return "", fmt.Errorf("treatment on %s is after cover ended on %s",
+ 			claim.Date.Format(time.DateOnly), coverEnds.Format(time.DateOnly))
+ 	}

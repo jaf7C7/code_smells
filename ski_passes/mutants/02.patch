@@ -1,0 +1,11 @@
+--- a/passes.go
++++ b/passes.go
+@@ -32,7 +32,7 @@
+ 		panic(fmt.Sprintf("unknown pass kind %d", p.Kind))
+ 	}
+ 	if p.Child {
+-		return pence / 2
++		return pence / 3
+ 	}
+ 	return pence
+ }

@@ -1,0 +1,9 @@
+--- a/pattern.go
++++ b/pattern.go
+@@ -56,5 +56,5 @@
+ 
+ func (e *Expander) StitchCount(instruction string) (int, error) {
+ 	stitches, err := e.Expand(instruction)
+-	return len(stitches), err
++	return len(stitches) - 1, err
+ }

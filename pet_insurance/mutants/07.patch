@@ -1,0 +1,9 @@
+--- a/claims.go
++++ b/claims.go
+@@ -79,5 +79,5 @@
+ }
+ 
+ func pounds(pence int) string {
+-	return fmt.Sprintf("£%d.%02d", pence/100, pence%100)
++	return fmt.Sprintf("£%d.%d", pence/100, pence%100)
+ }

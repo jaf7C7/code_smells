@@ -1,0 +1,11 @@
+--- a/monitor.go
++++ b/monitor.go
+@@ -12,7 +12,7 @@
+ }
+ 
+ func (r Range) Contains(v float64) bool {
+-	return v >= r.Low && v <= r.High
++	return v >= r.Low && v < r.High
+ }
+ 
+ type WaterMonitor struct {

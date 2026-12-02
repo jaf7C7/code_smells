@@ -1,0 +1,11 @@
+--- a/ledger.go
++++ b/ledger.go
+@@ -29,7 +29,7 @@
+ 		return fmt.Errorf("only %d %s in drawer %s", available, variety, d.label)
+ 	}
+ 	if available == packets {
+-		delete(d.packets, variety)
++		d.packets[variety] = 0
+ 	} else {
+ 		d.packets[variety] = available - packets
+ 	}

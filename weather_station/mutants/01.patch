@@ -1,0 +1,11 @@
+--- a/weather.go
++++ b/weather.go
+@@ -24,7 +24,7 @@
+ 
+ func Beaufort(windKph float64) int {
+ 	for force, limit := range beaufortLimitsKph {
+-		if windKph < limit {
++		if windKph <= limit {
+ 			return force
+ 		}
+ 	}

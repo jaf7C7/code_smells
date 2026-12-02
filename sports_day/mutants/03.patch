@@ -1,0 +1,11 @@
+--- a/scores.go
++++ b/scores.go
+@@ -22,7 +22,7 @@
+ }
+ 
+ func (s *Scorer) LoadRaces(races []Race) {
+-	s.races = append(s.races, races...)
++	s.races = races
+ }
+ 
+ func (s *Scorer) Tally() {

@@ -1,0 +1,11 @@
+--- a/count.go
++++ b/count.go
+@@ -78,7 +78,7 @@
+ 	if len(results) == 0 || results[0].Votes == 0 {
+ 		return "", false
+ 	}
+-	if len(results) > 1 && results[1].Votes == results[0].Votes {
++	if len(results) > 1 && results[1].Votes == results[0].Votes+1 {
+ 		return "", false
+ 	}
+ 	return results[0].Candidate, true

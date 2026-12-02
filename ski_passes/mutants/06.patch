@@ -1,0 +1,9 @@
+--- a/passes.go
++++ b/passes.go
+@@ -76,5 +76,5 @@
+ 
+ func (p Pass) Summary() string {
+ 	return fmt.Sprintf("%s: %v pass, £%d.%02d, %d days, %s",
+-		p.Holder, p.Kind, p.Price()/100, p.Price()%100, p.DaysValid(), strings.Join(p.Areas(), " and "))
++		p.Holder, p.Kind, p.Price()/100, p.Price()%10, p.DaysValid(), strings.Join(p.Areas(), " and "))
+ }

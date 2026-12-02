@@ -1,0 +1,11 @@
+--- a/fares.go
++++ b/fares.go
+@@ -9,7 +9,7 @@
+ }
+ 
+ func Fare(j Journey) int {
+-	fare := 350 + distanceCharge(j.Metres) + int(j.Waiting/(30*time.Second))*20
++	fare := 350 + distanceCharge(j.Metres) + int(j.Waiting/(30*time.Second))*30
+ 	if isNight(j.Start) {
+ 		fare = fare * 3 / 2
+ 	}

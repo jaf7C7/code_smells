@@ -1,0 +1,10 @@
+--- a/rink.go
++++ b/rink.go
+@@ -48,7 +48,6 @@
+ 	}
+ 	r.hireShelf[size]--
+ 	ticket := r.hireNextTicket
+-	r.hireNextTicket++
+ 	r.hireOut[ticket] = size
+ 	r.hireTakings += hirePencePerPair
+ 	return ticket, nil

@@ -1,0 +1,11 @@
+--- a/shop.go
++++ b/shop.go
+@@ -36,7 +36,7 @@
+ 	if err != nil {
+ 		return "", err
+ 	}
+-	return fmt.Sprintf("UK %g / EU %g", uk, uk+euOffset), nil
++	return fmt.Sprintf("UK %.0f / EU %.0f", uk, uk+euOffset), nil
+ }
+ 
+ type Shoe struct {

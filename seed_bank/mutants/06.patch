@@ -1,0 +1,11 @@
+--- a/ledger.go
++++ b/ledger.go
+@@ -31,7 +31,7 @@
+ 	if available == packets {
+ 		delete(d.packets, variety)
+ 	} else {
+-		d.packets[variety] = available - packets
++		d.packets[variety] = packets
+ 	}
+ 	l.entries = append(l.entries, fmt.Sprintf("withdrew %d %s from %s", packets, variety, d.label))
+ 	return nil

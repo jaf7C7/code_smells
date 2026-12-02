@@ -1,0 +1,10 @@
+--- a/campsite.go
++++ b/campsite.go
+@@ -115,7 +115,6 @@
+ 
+ func (c *Campsite) Claim(item string) (string, bool) {
+ 	foundAt, ok := c.lostProperty[item]
+-	delete(c.lostProperty, item)
+ 	return foundAt, ok
+ }
+ 

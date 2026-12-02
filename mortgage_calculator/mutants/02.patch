@@ -1,0 +1,11 @@
+--- a/mortgage.go
++++ b/mortgage.go
+@@ -53,7 +53,7 @@
+ }
+ 
+ func (m Mortgage) monthlyRate() float64 {
+-	return m.AnnualRate / 100 / monthsPerYear
++	return m.AnnualRate / 100
+ }
+ 
+ func MaxLoan(annualIncome int64) int64 {

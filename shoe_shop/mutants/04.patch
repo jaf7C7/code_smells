@@ -1,0 +1,12 @@
+--- a/shop.go
++++ b/shop.go
+@@ -14,9 +14,6 @@
+ 		return "", 0, fmt.Errorf("not a shoe size: %q", size)
+ 	}
+ 	number, err = strconv.ParseFloat(digits, 64)
+-	if err != nil {
+-		return "", 0, fmt.Errorf("not a shoe size: %q", size)
+-	}
+ 	return system, number, nil
+ }
+ 

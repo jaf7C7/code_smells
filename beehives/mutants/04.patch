@@ -1,0 +1,11 @@
+--- a/hives.go
++++ b/hives.go
+@@ -35,7 +35,7 @@
+ 		return "add a super"
+ 	}
+ 	capacity := h.Supers * framesPerSuper
+-	if h.CappedFrames*100 >= capacity*harvestPercent {
++	if h.CappedFrames*100 > capacity*harvestPercent {
+ 		return "ready to harvest"
+ 	}
+ 	if h.CappedFrames*100 >= capacity*addSuperPercent {

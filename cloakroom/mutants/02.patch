@@ -1,0 +1,11 @@
+--- a/cloakroom.go
++++ b/cloakroom.go
+@@ -13,7 +13,7 @@
+ }
+ 
+ func (c *Cloakroom) Hang(item string) (int, error) {
+-	if len(c.pegs) >= c.capacity {
++	if len(c.pegs) > c.capacity {
+ 		return 0, fmt.Errorf("cannot take %s: all %d pegs are full", item, c.capacity)
+ 	}
+ 	ticket := c.nextTicket

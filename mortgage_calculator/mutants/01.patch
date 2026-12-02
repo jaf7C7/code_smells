@@ -1,0 +1,11 @@
+--- a/mortgage.go
++++ b/mortgage.go
+@@ -33,7 +33,7 @@
+ 		return (m.Principal + months - 1) / months, nil
+ 	}
+ 	payment := float64(m.Principal) * rate / (1 - math.Pow(1+rate, -float64(months)))
+-	return int64(math.Ceil(payment)), nil
++	return int64(payment), nil
+ }
+ 
+ func (m Mortgage) Schedule() ([]Month, error) {

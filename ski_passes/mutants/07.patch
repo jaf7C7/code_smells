@@ -1,0 +1,11 @@
+--- a/passes.go
++++ b/passes.go
+@@ -44,7 +44,7 @@
+ 	case Week:
+ 		return 6
+ 	case Season:
+-		return 120
++		return 12
+ 	default:
+ 		panic(fmt.Sprintf("unknown pass kind %d", p.Kind))
+ 	}

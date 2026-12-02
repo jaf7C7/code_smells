@@ -1,0 +1,11 @@
+--- a/campsite.go
++++ b/campsite.go
+@@ -45,7 +45,7 @@
+ }
+ 
+ func (c *Campsite) Book(b Booking) error {
+-	if b.Pitch < firstPitch || b.Pitch > c.pitches {
++	if b.Pitch < firstPitch || b.Pitch > c.pitches+1 {
+ 		return fmt.Errorf("no pitch %d", b.Pitch)
+ 	}
+ 	if _, taken := c.bookings[b.Pitch]; taken {

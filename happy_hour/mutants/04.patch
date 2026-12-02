@@ -1,0 +1,11 @@
+--- a/prices.go
++++ b/prices.go
+@@ -25,7 +25,7 @@
+ 
+ func Price(d Drink) int {
+ 	if IsHappyHour() {
+-		return d.Pence * (100 - happyHourPercentOff) / 100
++		return d.Pence * (100 + happyHourPercentOff) / 100
+ 	}
+ 	return d.Pence
+ }

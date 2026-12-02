@@ -1,0 +1,11 @@
+--- a/league.go
++++ b/league.go
+@@ -58,7 +58,7 @@
+ 			ap++
+ 		}
+ 		ht += h
+-		at += a
++		at += h
+ 	}
+ 
+ 	// two extra points for the higher series total (handicap included)

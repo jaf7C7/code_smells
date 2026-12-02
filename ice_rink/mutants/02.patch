@@ -1,0 +1,11 @@
+--- a/rink.go
++++ b/rink.go
+@@ -43,7 +43,7 @@
+ }
+ 
+ func (r *Rink) HireSkates(size int) (int, error) {
+-	if r.hireShelf[size] == 0 {
++	if r.hireShelf[size] < 0 {
+ 		return 0, fmt.Errorf("no size %d skates left", size)
+ 	}
+ 	r.hireShelf[size]--

@@ -1,0 +1,11 @@
+--- a/subscriptions.go
++++ b/subscriptions.go
+@@ -15,7 +15,7 @@
+ func Lapsed(members []Member, today time.Time) []string {
+ 	var names []string
+ 	for _, m := range members {
+-		if m.PaidUntil.Before(today) {
++		if !m.PaidUntil.After(today) {
+ 			names = append(names, m.Name)
+ 		}
+ 	}

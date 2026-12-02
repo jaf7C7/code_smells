@@ -1,0 +1,10 @@
+--- a/minutes.go
++++ b/minutes.go
+@@ -55,7 +55,6 @@
+ 	recipients := members
+ 	if draft {
+ 		subject = "DRAFT: " + subject
+-		recipients = nil
+ 		for _, member := range members {
+ 			if member.Officer {
+ 				recipients = append(recipients, member)

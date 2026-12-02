@@ -1,0 +1,11 @@
+--- a/league.go
++++ b/league.go
+@@ -22,7 +22,7 @@
+ 	}
+ 
+ 	// bowlers who haven't played enough games yet don't get a handicap
+-	if len(recent) < minimumGames {
++	if len(recent) <= minimumGames {
+ 		return 0
+ 	}
+ 

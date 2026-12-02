@@ -1,0 +1,11 @@
+--- a/cloakroom.go
++++ b/cloakroom.go
+@@ -24,7 +24,7 @@
+ 
+ func (c *Cloakroom) Item(ticket int) (string, bool) {
+ 	item, ok := c.pegs[ticket]
+-	if ok {
++	if !ok {
+ 		delete(c.pegs, ticket)
+ 	}
+ 	return item, ok

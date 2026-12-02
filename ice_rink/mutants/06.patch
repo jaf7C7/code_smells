@@ -1,0 +1,11 @@
+--- a/rink.go
++++ b/rink.go
+@@ -86,7 +86,7 @@
+ }
+ 
+ func (r *Rink) JoinLesson(coach, pupil string) error {
+-	if len(r.lessonPupils[coach]) == r.lessonMaxPupils {
++	if len(r.lessonPupils[coach]) > r.lessonMaxPupils {
+ 		return fmt.Errorf("%s's lesson is full", coach)
+ 	}
+ 	r.lessonPupils[coach] = append(r.lessonPupils[coach], pupil)

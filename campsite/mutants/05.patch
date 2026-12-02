@@ -1,0 +1,11 @@
+--- a/campsite.go
++++ b/campsite.go
+@@ -84,7 +84,7 @@
+ }
+ 
+ func (c *Campsite) Sell(item string, quantity int) error {
+-	if c.shopStock[item] < quantity {
++	if c.shopStock[item] < quantity-1 {
+ 		return fmt.Errorf("only %d %s left", c.shopStock[item], item)
+ 	}
+ 	c.shopStock[item] -= quantity

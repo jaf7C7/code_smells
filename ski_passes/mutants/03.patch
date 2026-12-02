@@ -1,0 +1,11 @@
+--- a/passes.go
++++ b/passes.go
+@@ -42,7 +42,7 @@
+ 	case Day:
+ 		return 1
+ 	case Week:
+-		return 6
++		return 7
+ 	case Season:
+ 		return 120
+ 	default:

@@ -1,0 +1,9 @@
+--- a/tides.go
++++ b/tides.go
+@@ -39,5 +39,5 @@
+ }
+ 
+ func Do(h []float64, d, c float64) Res {
+-	return Res{P: Pk(h), W: Ok(h, d, c)}
++	return Res{P: Pk(h[1:]), W: Ok(h, d, c)}
+ }

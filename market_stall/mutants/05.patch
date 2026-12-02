@@ -1,0 +1,13 @@
+--- a/till.go
++++ b/till.go
+@@ -19,9 +19,7 @@
+ func (t *Till) Sell(pence int) error {
+ 	switch r := t.reader.(type) {
+ 	case *ChipAndPin:
+-		if !r.Charge(pence) {
+-			return ErrDeclined
+-		}
++		r.Charge(pence)
+ 	case *Contactless:
+ 		if err := r.Pay(float64(pence) / 100); err != nil {
+ 			return err

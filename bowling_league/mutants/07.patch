@@ -1,0 +1,11 @@
+--- a/league.go
++++ b/league.go
+@@ -62,7 +62,7 @@
+ 	}
+ 
+ 	// two extra points for the higher series total (handicap included)
+-	if ht > at {
++	if ht >= at {
+ 		hp += seriesBonus
+ 	} else if at > ht {
+ 		ap += seriesBonus

@@ -1,0 +1,11 @@
+--- a/claims.go
++++ b/claims.go
+@@ -52,7 +52,7 @@
+ 	excess := min(policy.ExcessPence, claim.BillPence)
+ 	afterExcess := claim.BillPence - excess
+ 	coPayment := 0
+-	if age >= coPaymentAge {
++	if age > coPaymentAge {
+ 		coPayment = afterExcess * coPaymentPercent / 100
+ 	}
+ 	payable := afterExcess - coPayment

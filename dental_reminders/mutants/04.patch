@@ -1,0 +1,11 @@
+--- a/reminder.go
++++ b/reminder.go
+@@ -36,7 +36,7 @@
+ 		fmt.Sprintf("Hi %s,", firstName(a.Patient.Name)),
+ 		fmt.Sprintf("Your appointment with %s is %s.", a.Dentist, when(a.At, now)),
+ 	}
+-	if a.Patient.New {
++	if !a.Patient.New {
+ 		lines = append(lines, "As a new patient, please arrive 10 minutes early to fill in a medical history form.")
+ 	}
+ 	lines = append(lines, "Reply C to cancel.", "Brightside Dental")

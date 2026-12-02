@@ -1,0 +1,11 @@
+--- a/bill.go
++++ b/bill.go
+@@ -19,7 +19,7 @@
+ 	if len(diners) == 0 {
+ 		return nil, errors.New("a bill needs at least one diner")
+ 	}
+-	if servicePercent < 0 || servicePercent > maxServicePercent {
++	if servicePercent < 0 || servicePercent > maxServicePercent+1 {
+ 		return nil, fmt.Errorf("service of %d%% is outside 0-%d%%", servicePercent, maxServicePercent)
+ 	}
+ 	return &Bill{diners: diners, servicePercent: servicePercent, own: map[string]int{}}, nil

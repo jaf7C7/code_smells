@@ -1,0 +1,10 @@
+--- a/pattern.go
++++ b/pattern.go
+@@ -24,7 +24,6 @@
+ 
+ func (e *Expander) Expand(instruction string) ([]string, error) {
+ 	e.instruction = instruction
+-	e.stitches = nil
+ 	for _, step := range strings.Fields(instruction) {
+ 		if err := e.addStep(step); err != nil {
+ 			return nil, err

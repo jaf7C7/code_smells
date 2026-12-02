@@ -1,0 +1,11 @@
+--- a/fares.go
++++ b/fares.go
+@@ -10,7 +10,7 @@
+ 	vehicleChildPence       = 300
+ 	weekendSurchargePercent = 25
+ 	groupSize               = 6
+-	groupDiscountPercent    = 10
++	groupDiscountPercent    = 15
+ )
+ 
+ type Crossing struct {

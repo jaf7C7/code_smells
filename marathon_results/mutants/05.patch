@@ -1,0 +1,11 @@
+--- a/results.go
++++ b/results.go
+@@ -50,7 +50,7 @@
+ 	}
+ 	for i := 0; i < len(clubs); i++ {
+ 		for j := i + 1; j < len(clubs); j++ {
+-			if clubs[j] < clubs[i] {
++			if clubs[j] > clubs[i] {
+ 				clubs[i], clubs[j] = clubs[j], clubs[i]
+ 			}
+ 		}

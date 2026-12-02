@@ -1,0 +1,11 @@
+--- a/monitor.go
++++ b/monitor.go
+@@ -42,7 +42,7 @@
+ 	for _, r := range m.readings {
+ 		total += r.TempC
+ 	}
+-	return total / float64(len(m.readings))
++	return total / float64(len(m.readings)+1)
+ }
+ 
+ func (m *WaterMonitor) Alerts(temp, ph Range) []string {

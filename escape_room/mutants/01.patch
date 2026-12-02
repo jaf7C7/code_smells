@@ -1,0 +1,11 @@
+--- a/game.go
++++ b/game.go
+@@ -27,7 +27,7 @@
+ 	if !ok {
+ 		return false, fmt.Errorf("no puzzle called %q", puzzle)
+ 	}
+-	if !strings.EqualFold(strings.TrimSpace(guess), answer) {
++	if !strings.EqualFold(guess, answer) {
+ 		return false, nil
+ 	}
+ 	g.solved[puzzle] = true

@@ -1,0 +1,11 @@
+--- a/weather.go
++++ b/weather.go
+@@ -5,7 +5,7 @@
+ 	"math"
+ )
+ 
+-var beaufortLimitsKph = []float64{1, 6, 12, 20, 29, 39, 50, 62}
++var beaufortLimitsKph = []float64{1, 6, 12, 20, 29, 39, 49, 62}
+ 
+ type Reading struct {
+ 	TempC   float64

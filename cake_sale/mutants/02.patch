@@ -1,0 +1,11 @@
+--- a/sale.go
++++ b/sale.go
+@@ -16,7 +16,7 @@
+ }
+ 
+ func (s *Sale) Record(stall string, pence int) error {
+-	if pence <= 0 {
++	if pence < 0 {
+ 		return fmt.Errorf("sale of %dp at %s: amount must be positive", pence, stall)
+ 	}
+ 	s.takings[stall] += pence

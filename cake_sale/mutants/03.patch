@@ -1,0 +1,11 @@
+--- a/sale.go
++++ b/sale.go
+@@ -24,7 +24,7 @@
+ }
+ 
+ func (s *Sale) Takings() map[string]int {
+-	return maps.Clone(s.takings)
++	return s.takings
+ }
+ 
+ func (s *Sale) Total() int {

@@ -1,0 +1,11 @@
+--- a/cloakroom.go
++++ b/cloakroom.go
+@@ -31,7 +31,7 @@
+ }
+ 
+ func (c *Cloakroom) FreePegs() int {
+-	return c.capacity - len(c.pegs)
++	return c.capacity - len(c.pegs) + 1
+ }
+ 
+ func Collect(c *Cloakroom, ticket int) (string, error) {

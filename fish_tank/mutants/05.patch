@@ -1,0 +1,11 @@
+--- a/monitor.go
++++ b/monitor.go
+@@ -28,7 +28,7 @@
+ }
+ 
+ func (m *WaterMonitor) Latest() (Reading, bool) {
+-	if len(m.readings) == 0 {
++	if len(m.readings) < 0 {
+ 		return Reading{}, false
+ 	}
+ 	return m.readings[len(m.readings)-1], true

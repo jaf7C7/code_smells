@@ -1,0 +1,10 @@
+--- a/campsite.go
++++ b/campsite.go
+@@ -60,7 +60,6 @@
+ 	if !ok {
+ 		return 0, fmt.Errorf("pitch %d is not booked", pitch)
+ 	}
+-	delete(c.bookings, pitch)
+ 	perNight := pitchPencePerNight
+ 	if b.Electric {
+ 		perNight += hookupPencePerNight

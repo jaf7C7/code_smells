@@ -1,0 +1,11 @@
+--- a/plots.go
++++ b/plots.go
+@@ -8,7 +8,7 @@
+ 
+ func Apply(name string) {
+ 	if free := FreePlots(); len(free) > 0 {
+-		Tenants[free[0]] = name
++		Tenants[free[len(free)-1]] = name
+ 		return
+ 	}
+ 	WaitingList = append(WaitingList, name)

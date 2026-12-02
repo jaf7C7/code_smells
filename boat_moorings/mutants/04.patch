@@ -1,0 +1,9 @@
+--- a/moorings.go
++++ b/moorings.go
+@@ -33,5 +33,5 @@
+ 	}
+ 	chargedNights := v.Nights - v.Nights/nightsPerWeek
+ 	fee := perNight * chargedNights
+-	return fee + fee*h.VATPercent/100
++	return fee + perNight*h.VATPercent/100
+ }

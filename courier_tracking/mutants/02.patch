@@ -1,0 +1,11 @@
+--- a/tracking.go
++++ b/tracking.go
+@@ -23,7 +23,7 @@
+ func ExpectedDelivery(p Parcel) time.Time {
+ 	workingDays := 2
+ 	if p.Express {
+-		workingDays = 1
++		workingDays = 2
+ 	}
+ 	if p.Dispatched.Hour() >= cutoffHour {
+ 		workingDays++
