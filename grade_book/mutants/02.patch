@@ -1,6 +1,9 @@
 --- a/grades.py
 +++ b/grades.py
-@@ -1,4 +1,4 @@
+@@ -1,7 +1,7 @@
+ A_MARK = 90
+ B_MARK = 80
+ C_MARK = 70
 -PASS_MARK = 60
 +PASS_MARK = 59
  

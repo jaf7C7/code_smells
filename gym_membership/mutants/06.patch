@@ -1,6 +1,6 @@
 --- a/gym.py
 +++ b/gym.py
-@@ -11,7 +11,7 @@
+@@ -15,7 +15,7 @@
          self.visits_this_month += 1
  
      def start_new_month(self):

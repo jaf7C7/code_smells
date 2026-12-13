@@ -252,7 +252,7 @@ well-named call.
 def print_receipt(rental):
     # header
     print("=" * 20)
-    print("CITY BIKES")
+    print("TOOL HIRE")
     print("=" * 20)
     # work out cost
     hours = math.ceil((rental.returned - rental.taken).total_seconds() / 3600)
@@ -260,7 +260,7 @@ def print_receipt(rental):
     if hours > 24:
         cost *= 0.8
     # details
-    print(f"Bike:  {rental.bike_id}")
+    print(f"Tool:  {rental.tool_id}")
     print(f"Hours: {hours}")
     print(f"Cost:  £{cost:.2f}")
 ```
@@ -269,7 +269,7 @@ def print_receipt(rental):
 def print_receipt(rental):
     print_header()
     hours = hours_hired(rental)
-    print_details(rental.bike_id, hours, cost_for(hours))
+    print_details(rental.tool_id, hours, cost_for(hours))
 
 def cost_for(hours):
     cost = hours * 3.00
@@ -473,20 +473,20 @@ trade-off. Check that it really is one.
 **Confused with** [Divergent Change](#divergent-change). [Repeated Switches](#repeated-switches) is a common cause.
 
 ```js
-// Before: adding "rabbit" means editing every file
-// dosage.js
-const mgPerKg = { dog: 5, cat: 2 }[species];                 // rabbit forgotten → undefined dose
-// booking.js
-const slotMinutes = { dog: 20, cat: 15, rabbit: 10 }[species];
-// labels.js
-const displayName = { dog: "Dog", cat: "Cat" }[species];     // forgotten here too
+// Before: adding "welsh" means editing every file
+// greetings.js
+const greeting = { english: "Hello", french: "Bonjour" }[language];        // welsh forgotten → undefined
+// spelling.js
+const dictionary = { english: "en_GB", french: "fr_FR", welsh: "cy_GB" }[language];
+// menu.js
+const displayName = { english: "English", french: "Français" }[language]; // forgotten here too
 ```
 ```js
-// After: species.js is the only file to touch
-export const SPECIES = {
-  dog:    { mgPerKg: 5, slotMinutes: 20, displayName: "Dog" },
-  cat:    { mgPerKg: 2, slotMinutes: 15, displayName: "Cat" },
-  rabbit: { mgPerKg: 1, slotMinutes: 10, displayName: "Rabbit" },
+// After: languages.js is the only file to touch
+export const LANGUAGES = {
+  english: { greeting: "Hello",   dictionary: "en_GB", displayName: "English" },
+  french:  { greeting: "Bonjour", dictionary: "fr_FR", displayName: "Français" },
+  welsh:   { greeting: "Helo",    dictionary: "cy_GB", displayName: "Cymraeg" },
 };
 ```
 
@@ -1257,7 +1257,8 @@ it and search past it, and it misleads people about what the system does.
 
 **Spot it**
 - No callers (IDE "find usages", grep, coverage reports)
-- Branches guarded by conditions that can't occur (validated away upstream)
+- Branches nothing can reach: code after a `return` or `throw`, or a case
+  that comes after earlier branches have already handled every possible value
 - Commented-out code; unused parameters and imports
 
 **Not a smell when** it's public API used by consumers you can't see, or it's
@@ -1270,9 +1271,9 @@ reached through reflection or dynamic dispatch. Check before you delete.
 function brewSeconds(tea) {
   if (tea.type === "green") return 120;
   if (tea.type === "black") return 240;
-  if (tea.type === "coffee") return 0;  // impossible: type is validated to green/black/herbal
   // return tea.strength * 60;          // old formula
   return 300;
+  console.log("unknown tea", tea.type); // unreachable: after the return
 }
 function legacyBrewTable() { /* no callers */ }
 ```
@@ -1471,19 +1472,19 @@ and pass them in.
 
 ```python
 # Before
-def forecast(city):
-    key = os.environ["WEATHER_API_KEY"]
-    return requests.get(f"{WEATHER_URL}/{city}", params={"key": key}).json()
+def translate(text, language):
+    key = os.environ["TRANSLATE_API_KEY"]
+    return requests.get(TRANSLATE_URL, params={"q": text, "to": language, "key": key}).json()
 ```
 ```python
 # After: the caller (or the composition root) supplies what it needs
-class WeatherClient:
+class TranslationClient:
     def __init__(self, http, api_key):
         self.http = http
         self.api_key = api_key
 
-    def forecast(self, city):
-        return self.http.get(f"{WEATHER_URL}/{city}", params={"key": self.api_key}).json()
+    def translate(self, text, language):
+        return self.http.get(TRANSLATE_URL, params={"q": text, "to": language, "key": self.api_key}).json()
 ```
 
 **In Go** `time.Now()`, `os.Getenv`, `math/rand`, `http.DefaultClient` or a

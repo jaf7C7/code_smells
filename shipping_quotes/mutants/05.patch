@@ -1,9 +1,11 @@
 --- a/shipping.js
 +++ b/shipping.js
-@@ -1,5 +1,5 @@
+@@ -6,7 +6,7 @@
+ const INTERNATIONAL_PRICE_PER_KG = 3.8;
+ 
  function domesticQuote(parcel) {
--  const volumetricWeight = (parcel.lengthCm * parcel.widthCm * parcel.heightCm) / 5000;
+-  const volumetricWeight = (parcel.lengthCm * parcel.widthCm * parcel.heightCm) / VOLUMETRIC_DIVISOR;
 +  const volumetricWeight = (parcel.lengthCm * parcel.widthCm * parcel.heightCm) / 6000;
    const chargeableWeight = Math.max(parcel.weightKg, volumetricWeight);
-   let price = 4.5 + chargeableWeight * 1.2;
+   let price = DOMESTIC_BASE_PRICE + chargeableWeight * DOMESTIC_PRICE_PER_KG;
    if (parcel.fragile) {

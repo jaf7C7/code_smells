@@ -1,11 +1,11 @@
 --- a/payroll.py
 +++ b/payroll.py
 @@ -10,7 +10,7 @@
+     taxable = max(gross - weekly_allowance, 0)
+     basic_band = 700
+     basic_rate = 0.2
+-    higher_rate = 0.4
++    higher_rate = 0.45
      if taxable <= basic_band:
-         income_tax = taxable * 0.2
+         income_tax = taxable * basic_rate
      else:
--        income_tax = basic_band * 0.2 + (taxable - basic_band) * 0.4
-+        income_tax = basic_band * 0.2 + (taxable - basic_band) * 0.45
- 
-     insurance_threshold = 242
-     national_insurance = max(gross - insurance_threshold, 0) * 0.12

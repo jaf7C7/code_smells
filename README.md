@@ -27,11 +27,28 @@ and are in no particular order.
   go.mod                           (Go: standard library only)
 ```
 
-A few exercises are git repositories with a `TASK.md` describing
-a change someone wants: for those, the history (`git log --stat`) and
-the task are part of the evidence.
+A few exercises are git repositories (submodules of this one) with a
+`TASK.md` describing a change someone wants: for those, the history
+(`git log --stat`) and the task are part of the evidence.
 
 Sometimes the smell is in the tests rather than the production code.
+
+## Setting up
+
+Clone with `git clone --recurse-submodules`, or run
+`git submodule update --init` in an existing clone, so the git-repository
+exercises aren't empty.
+
+`.venv/` and `node_modules/` aren't in the repository. Create them once
+per exercise before running the tests or `./check`:
+
+```sh
+cd <exercise>
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python
+npm ci                                                               # JavaScript
+```
+
+Go exercises need only Go 1.23 or later. `./check` also needs `patch`.
 
 ## Running the tests
 
@@ -64,8 +81,9 @@ Use it while refactoring:
   reported as "no longer applies (skipped)". That's expected; at that
   point the tests are your safety net.
 
-`./check` should pass on an untouched exercise. If it doesn't, the
-failure is part of the exercise, not a bug in it.
+Once the exercise is set up, `./check` should pass on an untouched
+exercise. If it doesn't, the failure is part of the exercise, not a
+bug in it.
 
 ## Revealing the answer
 

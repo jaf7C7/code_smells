@@ -1,6 +1,6 @@
 --- a/thermostat.js
 +++ b/thermostat.js
-@@ -14,7 +14,7 @@
+@@ -18,7 +18,7 @@
      return 'idle';
    }
    if (mode === 'heat') {

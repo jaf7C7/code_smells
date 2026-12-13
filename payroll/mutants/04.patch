@@ -1,11 +1,11 @@
 --- a/payroll.py
 +++ b/payroll.py
-@@ -17,7 +17,7 @@
+@@ -21,7 +21,7 @@
+     national_insurance = max(gross - insurance_threshold, 0) * insurance_rate
  
      pension = 0
+-    pension_rate = 0.05
++    pension_rate = 0.06
      if employee["pension_opt_in"]:
--        pension = gross * 0.05
-+        pension = gross * 0.06
+         pension = gross * pension_rate
  
-     student_loan = 0
-     if employee["student_loan"]:

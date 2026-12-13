@@ -1,6 +1,6 @@
 --- a/discounts.js
 +++ b/discounts.js
-@@ -7,7 +7,7 @@
+@@ -11,7 +11,7 @@
  
  function isWeekend(date) {
    const day = date.getUTCDay();

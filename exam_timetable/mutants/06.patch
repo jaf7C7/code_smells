@@ -1,7 +1,7 @@
 --- a/timetable.go
 +++ b/timetable.go
 @@ -28,7 +28,7 @@
- 		sitting.ExtraTimeEnd = sitting.End.Add(duration / extraTimeShare)
+ 		sitting.ExtraTimeEnd = sitting.End.Add(duration * extraTimePercent / 100)
  	}
  	sitting.Notice = fmt.Sprintf("%s %s: %s, %s-%s, invigilator %s",
 -		subject, paper, room, start.Format("15:04"), sitting.End.Format("15:04"), invigilator)

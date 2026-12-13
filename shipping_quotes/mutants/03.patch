@@ -1,11 +1,11 @@
 --- a/shipping.js
 +++ b/shipping.js
-@@ -10,7 +10,7 @@
+@@ -17,7 +17,7 @@
  
  function internationalQuote(parcel) {
-   const volumetricWeight = (parcel.lengthCm * parcel.widthCm * parcel.heightCm) / 5000;
+   const volumetricWeight = (parcel.lengthCm * parcel.widthCm * parcel.heightCm) / VOLUMETRIC_DIVISOR;
 -  const chargeableWeight = Math.max(parcel.weightKg, volumetricWeight);
 +  const chargeableWeight = Math.min(parcel.weightKg, volumetricWeight);
-   let price = 12 + chargeableWeight * 3.8;
+   let price = INTERNATIONAL_BASE_PRICE + chargeableWeight * INTERNATIONAL_PRICE_PER_KG;
    if (parcel.fragile) {
-     price += 3;
+     price += FRAGILE_SURCHARGE;

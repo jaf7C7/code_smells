@@ -1,11 +1,11 @@
 --- a/grades.py
 +++ b/grades.py
-@@ -4,7 +4,7 @@
+@@ -7,7 +7,7 @@
  def letter(score):
-     if score >= 90:
+     if score >= A_MARK:
          return "A"
--    if score >= 80:
-+    if score > 80:
+-    if score >= B_MARK:
++    if score > B_MARK:
          return "B"
-     if score >= 70:
+     if score >= C_MARK:
          return "C"

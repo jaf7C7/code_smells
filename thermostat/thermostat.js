@@ -1,6 +1,10 @@
 const MODES = ['heat', 'cool', 'off'];
 const HYSTERESIS = 0.5;
 const MAX_TARGET = 30;
+const DAY_STARTS = 7;
+const NIGHT_STARTS = 22;
+const DAY_TARGET = 20;
+const NIGHT_TARGET = 16;
 
 function celsiusToFahrenheit(celsius) {
   return (celsius * 9) / 5 + 32;
@@ -26,10 +30,10 @@ function action(current, target, mode) {
 }
 
 function scheduledTarget(hour) {
-  if (hour >= 7 && hour < 22) {
-    return 20;
+  if (hour >= DAY_STARTS && hour < NIGHT_STARTS) {
+    return DAY_TARGET;
   }
-  return 16;
+  return NIGHT_TARGET;
 }
 
 module.exports = { action, scheduledTarget };

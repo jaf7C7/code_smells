@@ -1,6 +1,6 @@
 --- a/gym.py
 +++ b/gym.py
-@@ -8,7 +8,7 @@
+@@ -12,7 +12,7 @@
          self.visits_this_month = 0
  
      def record_visit(self):

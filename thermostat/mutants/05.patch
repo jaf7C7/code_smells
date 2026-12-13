@@ -1,6 +1,6 @@
 --- a/thermostat.js
 +++ b/thermostat.js
-@@ -11,7 +11,7 @@
+@@ -15,7 +15,7 @@
      throw new Error(`Unknown mode: ${mode}`);
    }
    if (mode === 'off') {

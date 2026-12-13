@@ -1,6 +1,6 @@
 --- a/thermostat.js
 +++ b/thermostat.js
-@@ -17,7 +17,7 @@
+@@ -21,7 +21,7 @@
      return current < target - HYSTERESIS ? 'heating' : 'idle';
    }
    if (mode === 'cool') {

@@ -5,4 +5,4 @@
 +const MODES = ['heat', 'cool', 'off', 'turbo'];
  const HYSTERESIS = 0.5;
  const MAX_TARGET = 30;
- 
+ const DAY_STARTS = 7;

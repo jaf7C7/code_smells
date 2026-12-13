@@ -1,12 +1,15 @@
+A_MARK = 90
+B_MARK = 80
+C_MARK = 70
 PASS_MARK = 60
 
 
 def letter(score):
-    if score >= 90:
+    if score >= A_MARK:
         return "A"
-    if score >= 80:
+    if score >= B_MARK:
         return "B"
-    if score >= 70:
+    if score >= C_MARK:
         return "C"
     if score >= PASS_MARK:
         return "D"

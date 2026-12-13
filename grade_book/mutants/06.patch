@@ -1,6 +1,6 @@
 --- a/grades.py
 +++ b/grades.py
-@@ -26,7 +26,7 @@
+@@ -29,7 +29,7 @@
          scores = list(self._scores.values())
          return {
              "count": len(scores),

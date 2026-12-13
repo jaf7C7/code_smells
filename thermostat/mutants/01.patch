@@ -5,5 +5,5 @@
 -const HYSTERESIS = 0.5;
 +const HYSTERESIS = 1;
  const MAX_TARGET = 30;
- 
- function celsiusToFahrenheit(celsius) {
+ const DAY_STARTS = 7;
+ const NIGHT_STARTS = 22;

@@ -1,11 +1,11 @@
 --- a/shipping.js
 +++ b/shipping.js
-@@ -3,7 +3,7 @@
+@@ -10,7 +10,7 @@
    const chargeableWeight = Math.max(parcel.weightKg, volumetricWeight);
-   let price = 4.5 + chargeableWeight * 1.2;
+   let price = DOMESTIC_BASE_PRICE + chargeableWeight * DOMESTIC_PRICE_PER_KG;
    if (parcel.fragile) {
--    price += 3;
-+    price += 2;
+-    price += FRAGILE_SURCHARGE;
++    price += FRAGILE_SURCHARGE - 1;
    }
    return Math.round(price * 100) / 100;
  }

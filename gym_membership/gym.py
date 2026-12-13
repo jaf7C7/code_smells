@@ -1,3 +1,7 @@
+LOYALTY_DAYS = 3 * 365
+LOYALTY_DISCOUNT = 0.10
+
+
 class Member:
     def __init__(self, name, joined, monthly_fee, included_visits, extra_visit_fee):
         self.name = name
@@ -21,6 +25,6 @@ class Billing:
     def monthly_charge(self, member, today):
         extra_visits = max(member.visits_this_month - member.included_visits, 0)
         charge = member.monthly_fee + extra_visits * member.extra_visit_fee
-        if (today - member.joined).days >= 3 * 365:
-            charge *= 0.9
+        if (today - member.joined).days >= LOYALTY_DAYS:
+            charge *= 1 - LOYALTY_DISCOUNT
         return round(charge * (1 + self.vat_rate), 2)
